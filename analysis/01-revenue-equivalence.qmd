@@ -1,0 +1,74 @@
+---
+title: "Experiment 1: Revenue Equivalence"
+subtitle: "First-price vs. second-price sealed-bid auctions with independent Uniform(0,1) private values"
+author: "Matthew Canfield"
+format:
+  html:
+    toc: true
+    code-fold: true
+jupyter: python3
+---
+
+## Predictions
+
+*Written before running any simulations. Do not edit after results come in; record changes of mind in the final section instead.*
+
+**Setup.** n bidders, private values independent Uniform(0,1). First-price: each bidder bids ((n-1)/n)·v, the highest bid wins and pays its bid. Second-price: each bidder bids v, and the highest bidder pays the second-highest value. 100,000 auctions for each n ∈ {2, 5, 10}, with both formats run on the same value draws.
+
+### 1. Mean revenue
+
+a. Theoretical expected revenue for each format, as a formula in n (show your derivation or reasoning):
+
+>
+
+b. Numerical predictions:
+
+| n | First-price mean revenue | Second-price mean revenue |
+|---|---|---|
+| 2 | | |
+| 5 | | |
+| 10 | | |
+
+c. How close do you expect the simulated means to be to theory with 100,000 auctions? What would count as "too far"?
+
+>
+
+### 2. Distribution of revenue at n = 2
+
+Describe the shape of each format's revenue histogram (support, where the mass sits, skew, any spikes or flat regions). Sketch it on paper if that helps.
+
+- First-price:
+
+>
+
+- Second-price:
+
+>
+
+### 3. Variance of revenue
+
+a. At a given n, which format has higher revenue variance, and why?
+
+>
+
+b. How does each format's variance change as n goes from 2 to 5 to 10?
+
+>
+
+### 4. Auction-by-auction comparison
+
+Both formats use the same value draws. In a single auction, will the two formats produce the same revenue? If not, what determines which one is higher in that auction?
+
+>
+
+## Setup
+
+*Code added after predictions are recorded.*
+
+## Results
+
+*Added after the simulation runs.*
+
+## Predictions vs. results
+
+*For each prediction above: what happened, whether you were right, and what you learned where you weren't.*
