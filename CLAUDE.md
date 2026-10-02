@@ -10,6 +10,7 @@ A Monte Carlo simulation lab for auction theory, written in Python. It is Phase 
   2. I write my own plain-English description in `notes/` first.
   3. You check it: tell me what I got right, and if I misunderstood something, ask a question that points me at the error rather than just correcting it.
   4. Once my description is accurate, explain the function in plain English, line by line where it matters, with small demos where useful. Point out anything that would surprise an R user (zero-based indexing, views vs. copies, broadcasting, mutable defaults, etc.), especially anything my description didn't cover.
+  5. Ask whether I'm ready to move on before writing the next function. Don't write it until I say yes.
 - Spell out abbreviations and acronyms on first use.
 - Be direct. If my reasoning or understanding is wrong, say so.
 
