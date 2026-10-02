@@ -1,3 +1,6 @@
 Computers cannot generate truly random numbers. 
 
 The purpose of a seed is that we can reproduce results. If a seed is within a function, the values will be generated from the start every time the function is called. If we want to continue generating unique numbers we must discard them, which can be done by defining the seed once, outside of the function. Kind of like a deck of cards being delt, but there are infinite cards and duplicates.
+
+In Python, assignment does not copy, meaning that b = a does not make a separate matrix for b. Rather, that same matrix has a second name. Change b and a changes as well, this does not happen in R. Because of this if we want two identical matrices we must use .copy() to make a second matrix.
+
