@@ -22,6 +22,7 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - Use `numpy.random.default_rng(seed)` for reproducibility, not the legacy `np.random.seed`.
 - Small, single-purpose functions with docstrings and type hints.
 - Keep value distributions and bidding strategies as swappable function arguments, not hardcoded, so later experiments slot in easily.
+- Notes mirror the code: each file in `src/` (and `tests/`, and each analysis `.qmd`) gets a matching file in `notes/`, with one `##` section per function (or chunk) in source order. When you add a function, add its empty heading to the matching notes file. I write every paragraph; never write or rewrite my notes for me.
 - Folder structure:
   - `src/` — simulation functions
   - `analysis/` — Quarto `.qmd` write-ups with Python chunks (each starts with a Predictions section)
