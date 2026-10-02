@@ -21,3 +21,19 @@ def first_price_revenue(bids: np.ndarray) -> np.ndarray:
         Array of shape (n_auctions,) of revenue, one entry per auction.
     """
     return bids.max(axis=1)
+
+
+def second_price_revenue(bids: np.ndarray) -> np.ndarray:
+    """Revenue from a second-price sealed-bid auction.
+
+    The highest bidder wins and pays the second-highest bid, so revenue in
+    each auction is the second-highest bid.
+
+    Args:
+        bids: Array of shape (n_auctions, n_bidders) of bids, with at least
+            two bidders.
+
+    Returns:
+        Array of shape (n_auctions,) of revenue, one entry per auction.
+    """
+    return np.partition(bids, -2, axis=1)[:, -2]

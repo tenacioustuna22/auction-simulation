@@ -5,8 +5,11 @@ A Monte Carlo simulation lab for auction theory, written in Python. It is Phase 
 
 ## Who I am and how we work
 - I'm Matthew, a fourth-year managerial economics student with a statistics minor. R is my primary language. I have almost no Python experience and I am not trying to learn to write Python from scratch.
-- **You write the code. I make sure I understand it.** After you write or change a function, explain in plain English what it does, line by line where it matters. Point out anything that would surprise an R user (zero-based indexing, views vs. copies, broadcasting, mutable defaults, etc.).
-- After your explanation, I write my own plain-English description of the code. Check it: tell me what I got right, and if I misunderstood something, ask a question that points me at the error rather than just correcting it.
+- **You write the code. I make sure I understand it.** The order for each function:
+  1. You write the function and tell me only its name and file. No explanation yet.
+  2. I write my own plain-English description in `notes/` first.
+  3. You check it: tell me what I got right, and if I misunderstood something, ask a question that points me at the error rather than just correcting it.
+  4. Once my description is accurate, explain the function in plain English, line by line where it matters, with small demos where useful. Point out anything that would surprise an R user (zero-based indexing, views vs. copies, broadcasting, mutable defaults, etc.), especially anything my description didn't cover.
 - Spell out abbreviations and acronyms on first use.
 - Be direct. If my reasoning or understanding is wrong, say so.
 
