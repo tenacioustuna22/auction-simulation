@@ -23,3 +23,16 @@ def first_price_equilibrium_bid(values: np.ndarray) -> np.ndarray:
     """
     n_bidders = values.shape[1]
     return (n_bidders - 1) / n_bidders * values
+
+
+def truthful_bid(values: np.ndarray) -> np.ndarray:
+    """Bid one's true value, the dominant strategy in a second-price auction.
+
+    Args:
+        values: Array of shape (n_auctions, n_bidders) of private values.
+
+    Returns:
+        A copy of ``values``. It is a separate array, so code that later
+        changes the bids can never change the values.
+    """
+    return values.copy()
