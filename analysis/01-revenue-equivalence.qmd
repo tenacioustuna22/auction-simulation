@@ -9,57 +9,57 @@ format:
 jupyter: python3
 ---
 
+## I did not use AI in the making of any of my predictions, they are entirely of my own intuition.
+
 ## Predictions
 
-*Written before running any simulations. Do not edit after results come in; record changes of mind in the final section instead.*
+Uneditted after results.
 
-**Setup.** n bidders, private values independent Uniform(0,1). First-price: each bidder bids ((n-1)/n)·v, the highest bid wins and pays its bid. Second-price: each bidder bids v, and the highest bidder pays the second-highest value. 100,000 auctions for each n ∈ {2, 5, 10}, with both formats run on the same value draws.
+**Setup.** n bidders, private values independent and uniform distribution: (0,1). First and second price auctions. 
+Monte Carlo simulation: 100,000 auctions for each n ∈ {2, 5, 10}, with both formats run on the same value draws.
 
 ### 1. Mean revenue
 
-a. Theoretical expected revenue for each format, as a formula in n (show your derivation or reasoning):
+a. Theoretical expected revenue for first and second price auctions as functions of n:
 
->
+>. We know that the expected revenue will be the same for both formats. This value equates to: (n-1)/(n+1).
 
-b. Numerical predictions:
 
-| n | First-price mean revenue | Second-price mean revenue |
+b. Numerical predictions (revenue):
+
+| n | FP | SP |
 |---|---|---|
-| 2 | | |
-| 5 | | |
-| 10 | | |
+| 2 |1/3|1/3|
+| 5 |2/3|2/3|
+| 10 |9/11|9/11|
 
 c. How close do you expect the simulated means to be to theory with 100,000 auctions? What would count as "too far"?
 
->
+> At 100,000 auctions, I would expect the results to be within a couple 100ths, of my estimations. Anything past .03 would be an anomaly to me.
 
 ### 2. Distribution of revenue at n = 2
 
-Describe the shape of each format's revenue histogram (support, where the mass sits, skew, any spikes or flat regions). Sketch it on paper if that helps.
-
 - First-price:
 
->
+> Knowing the bidders follow the strategy (v(n-1)/n), we can be certain that a bid will never fall above (n-1)/n, because the maximum value they can have is one. I guess that this graph will be left skewed between 0 and 0.5 for n = 2. The majority of the data will fall higher within that range, because it only takes one high valuation for the item to be sold, whereas at a lower price everyone must unanimously agree the price is lower.
 
 - Second-price:
 
->
+> Becuase bidding their valuation is dominant, the distribution is not bound to anything besides (0,1). Despite that, we still know our expected revenue will be (n-1)/(n+1). I expect the distribution for this to be right skewed, because we do not have that same constraint of (n-1)/n like in the first price auction. 
 
 ### 3. Variance of revenue
 
 a. At a given n, which format has higher revenue variance, and why?
 
->
+> For the reason stated above I predict second price to have more variance.
 
 b. How does each format's variance change as n goes from 2 to 5 to 10?
 
->
+> I anticipate the variance to decrease as n increases. For first price bidders, they will shade down less, and more bidders means someone is likely to have a value closer to 1. For second price bidders, there is more chance that 2 bids will be close to 1 as well.
 
 ### 4. Auction-by-auction comparison
 
-Both formats use the same value draws. In a single auction, will the two formats produce the same revenue? If not, what determines which one is higher in that auction?
-
->
+> No although their expected revenue is the same they will almost never produce the same revenue for any given single auction. This is because the amount the first price winner shades down must be exactly equal to the second price auction's second highest bid.
 
 ## Setup
 
