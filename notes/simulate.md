@@ -12,4 +12,4 @@ Now we define the different arguements that are needed in our simulations and th
 
 ## simulate_across_n
 
-Simulate_across_n is to run simulate_paired across different amounts of bidders. The new arguement, bidder_counts, is a sequence for all the different bidder amounts we want to simulate. Inside the function we build the results dictionary, first by defining it empty with "{}", and then walking through each bidder_count and adding it to the results. Our return will be a dictionary of every bidder_count. Within that there will be another dictionary for each type of auction, containing each individual auction.
+Simulate_across_n is to run simulate_paired across different amounts of bidders. The new arguement, bidder_counts, is a sequence for all the different bidder amounts we want to simulate. Inside the function we build the results dictionary, first by defining it empty with "{}", and then walking through each bidder_count and adding it to the results. Our return will be a dictionary of every bidder_count. Within that there will be another dictionary for each type of auction, containing each individual auction's revenue.
