@@ -6,4 +6,6 @@ In Python, assignment does not copy, meaning that b = a does not make a separate
 
 In Python negative indexes mean to take the ___ from last element, whereas in R they are saying to drop the specified element. [-2] would return the second to last element in python, and would drop the second element in R.
 
+partition vs sort: partition does enough work to sort the specified values, whereas sort goes through the entire array.
+
 
