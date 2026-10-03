@@ -5,7 +5,7 @@ Ties together the three swappable pieces: a value distribution
 format (``formats.py``).
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import numpy as np
 
@@ -65,3 +65,32 @@ def simulate_paired(
         "first_price": run_auctions(values, first_price_equilibrium_bid, first_price_revenue),
         "second_price": run_auctions(values, truthful_bid, second_price_revenue),
     }
+
+
+def simulate_across_n(
+    rng: np.random.Generator,
+    bidder_counts: Sequence[int],
+    n_auctions: int,
+    value_dist: Callable[[np.random.Generator, int, int], np.ndarray] = uniform_values,
+) -> dict[int, dict[str, np.ndarray]]:
+    """Run the paired first-price vs. second-price simulation for several n.
+
+    The same generator is used for every n, so each n gets fresh value draws
+    and the whole run is reproducible from one seed.
+
+    Args:
+        rng: Random number generator, created once per run with
+            ``np.random.default_rng(seed)``.
+        bidder_counts: Numbers of bidders to simulate, such as ``(2, 5, 10)``.
+        n_auctions: Number of auctions to simulate for each number of bidders.
+        value_dist: Value distribution with signature
+            ``(rng, n_auctions, n_bidders) -> values``.
+
+    Returns:
+        Dictionary keyed by number of bidders. Each entry is the dictionary
+        returned by ``simulate_paired`` for that n.
+    """
+    results = {}
+    for n_bidders in bidder_counts:
+        results[n_bidders] = simulate_paired(rng, n_auctions, n_bidders, value_dist)
+    return results

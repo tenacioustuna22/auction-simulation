@@ -4,8 +4,9 @@ The purpose of a seed is that we can reproduce results. If a seed is within a fu
 
 In Python, assignment does not copy, meaning that b = a does not make a separate matrix for b. Rather, that same matrix has a second name. Change b and a changes as well, this does not happen in R. Because of this if we want two identical matrices we must use .copy() to make a second matrix.
 
-In Python negative indexes mean to take the ___ from last element, whereas in R they are saying to drop the specified element. [-2] would return the second to last element in python, and would drop the second element in R.
+In Python negative indexes mean to take the specified number from the last element, whereas in R they are saying to drop the specified element. [-2] would return the second to last element in python, and would drop the second element in R.
 
 partition vs sort: partition does enough work to sort the specified values, whereas sort goes through the entire array.
 
+Dictionaries hold values under labels, called "keys". They are written with curly braces {"first_price": array1, "second_price": array2}. result["first_price"] would return that array.
 
