@@ -54,13 +54,19 @@ Ensure that every auction only has one number for revenue, a 1D array. Does this
 ## test_simulate.py
 
 ### test_run_auctions_applies_strategy_then_format
+Making sure that the function run_auctions properly calculates the bids, and then the revenue by calculating by hand.
 
 ### test_simulate_paired_uses_same_values_for_both_formats
+Tests simulate_paired logic. We run it, but also use those same values from the same seed, and calculate what the revenue for each auction should be in both the first and second price auction cases to ensure they both equal the simulate_paired revenues.
 
 ### test_simulate_paired_reproducible
+Tests to ensure that the same seed gives the same results for both auction types.
 
 ### test_simulate_paired_uses_value_dist
+Tests to make sure that simulate_paired uses the value_dist that we pass into it. The function all_values_half creates an array in which every observation's value is 0.5. We then call it for our result and test it against the np.full table that we would expect to see if it worked properly.
 
 ### test_simulate_across_n_keys_and_shapes
+Ensure the dictionaries work properly with multiple bidder amounts, and checks proper ordering. This means that the dictionary is correctly created for each of the n_bids and for each auction type, and that those types have the correct amount of auctions within them.
 
 ### test_simulate_across_n_continues_the_generator
+Make sure that we are drawing fresh numbers from rng when we call it again later. Do this by using the same seed for both a simulation across n for 2 and 5 bidders, as well as just a simulation of 5 bidders. We make sure that the revenues for the second price auction for 5 bidders is not equal from both the across_n and paired simulations.
