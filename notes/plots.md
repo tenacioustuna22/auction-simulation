@@ -1,4 +1,4 @@
-﻿# plots.py
+# plots.py
 
 Source: [src/auction_sim/plots.py](../src/auction_sim/plots.py)
 
