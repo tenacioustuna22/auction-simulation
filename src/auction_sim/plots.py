@@ -74,3 +74,49 @@ def plot_mean_revenue(results: dict[int, dict[str, np.ndarray]]) -> Figure:
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False)
     return fig
+
+
+def plot_revenue_histograms(
+    results: dict[int, dict[str, np.ndarray]], n_bidders: int = 2
+) -> Figure:
+    """Overlaid histograms of first-price and second-price revenue for one n.
+
+    Both histograms use the same 50 bins across [0, 1], so their shapes can be
+    compared directly. They are drawn as outlines so neither hides the other.
+
+    Args:
+        results: Output of ``simulate_across_n``.
+        n_bidders: Which number of bidders to plot. Must be a key in ``results``.
+
+    Returns:
+        The figure.
+    """
+    bins = np.linspace(0, 1, 51)
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.hist(
+        results[n_bidders]["first_price"],
+        bins=bins,
+        histtype="step",
+        linewidth=2,
+        color=FIRST_PRICE_COLOR,
+        label="First-price",
+    )
+    ax.hist(
+        results[n_bidders]["second_price"],
+        bins=bins,
+        histtype="step",
+        linewidth=2,
+        color=SECOND_PRICE_COLOR,
+        label="Second-price",
+    )
+
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("Revenue")
+    ax.set_ylabel("Number of auctions")
+    ax.set_title(f"Revenue distribution, n = {n_bidders}")
+    ax.grid(axis="y", color=GRID_COLOR, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False)
+    return fig
