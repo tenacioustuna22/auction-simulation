@@ -31,16 +31,36 @@ Tests to ensure that the values array is unchanged after we create the bids arra
 Ensures that the bids for truthful_bid are equal to the bidder's values because that is the dominant strategy.
 
 ### test_truthful_bid_returns_copy
-Tests to ensure that the trutyhful_bid makes a copy of the values instead of using the same array. Does this by modifying one of the first observation of the truthful_bid array, and then checking that same poisition in the values array.
+Tests to ensure that the truthful_bid makes a copy of the values instead of using the same array. Does this by modifying one of the first observation of the truthful_bid array, and then checking that same position in the values array.
 
 ## test_formats.py
 
+
 ### test_first_price_revenue_is_highest_bid
+Ensuring that the reported revenue for the auction is equal to the highest bid.
 
 ### test_second_price_revenue_is_second_highest_bid
+Ensuring the reported revenue for the auction is equal to the second highest bid.
 
 ### test_second_price_revenue_with_tie_at_top
+Second priced auctions situation in case of a tie for the highest bid. In this case we need to ensure that the revenue is equal to the highest bid, since there are two of them.
 
 ### test_second_price_revenue_leaves_bids_unchanged
+Test to make sure that the order of the array remains the same even after finding the second highest bid. Takes a copy from before the revenue calculation and then compares the arrays.
 
 ### test_revenue_has_one_entry_per_auction
+Ensure that every auction only has one number for revenue, a 1D array. Does this by checking the shape of the resulting revenue arrays from first and second price auctions, being the length equal to the amount of auctions, and the empty y axis means just one dimension.
+
+## test_simulate.py
+
+### test_run_auctions_applies_strategy_then_format
+
+### test_simulate_paired_uses_same_values_for_both_formats
+
+### test_simulate_paired_reproducible
+
+### test_simulate_paired_uses_value_dist
+
+### test_simulate_across_n_keys_and_shapes
+
+### test_simulate_across_n_continues_the_generator
