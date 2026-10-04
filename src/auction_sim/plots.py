@@ -120,3 +120,53 @@ def plot_revenue_histograms(
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False)
     return fig
+
+
+def plot_revenue_variance(results: dict[int, dict[str, np.ndarray]]) -> Figure:
+    """Revenue variance against number of bidders for both formats.
+
+    Uses the sample variance (dividing by number of auctions minus 1), the
+    same definition as R's ``var()``.
+
+    Args:
+        results: Output of ``simulate_across_n``.
+
+    Returns:
+        The figure.
+    """
+    bidder_counts = np.array(list(results))
+    first_price_vars = [results[n]["first_price"].var(ddof=1) for n in bidder_counts]
+    second_price_vars = [results[n]["second_price"].var(ddof=1) for n in bidder_counts]
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.plot(
+        bidder_counts,
+        first_price_vars,
+        marker="o",
+        markersize=8,
+        linewidth=2,
+        color=FIRST_PRICE_COLOR,
+        label="First-price",
+    )
+    ax.plot(
+        bidder_counts,
+        second_price_vars,
+        marker="o",
+        markersize=14,
+        markerfacecolor="none",
+        markeredgewidth=2,
+        linewidth=2,
+        color=SECOND_PRICE_COLOR,
+        label="Second-price",
+    )
+
+    ax.set_xticks(bidder_counts)
+    ax.set_ylim(bottom=0)
+    ax.set_xlabel("Number of bidders (n)")
+    ax.set_ylabel("Revenue variance")
+    ax.set_title("Revenue variance by number of bidders")
+    ax.grid(color=GRID_COLOR, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False)
+    return fig
