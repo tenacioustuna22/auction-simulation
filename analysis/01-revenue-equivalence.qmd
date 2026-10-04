@@ -80,6 +80,12 @@ N_AUCTIONS = 100_000
 BIDDER_COUNTS = (2, 5, 10)
 ```
 
+```{python}
+#| label: run-simulation
+rng = np.random.default_rng(SEED)
+results = simulate_across_n(rng, BIDDER_COUNTS, N_AUCTIONS)
+```
+
 ## Results
 
 *Added after the simulation runs.*
