@@ -88,7 +88,27 @@ results = simulate_across_n(rng, BIDDER_COUNTS, N_AUCTIONS)
 
 ## Results
 
-*Added after the simulation runs.*
+```{python}
+#| label: summary-table
+#| output: asis
+rows = [
+    "| n | Formula (n − 1) / (n + 1) | First-price mean | Second-price mean "
+    "| First-price variance | Second-price variance |",
+    "|---|---|---|---|---|---|",
+]
+for n_bidders in BIDDER_COUNTS:
+    first_price = results[n_bidders]["first_price"]
+    second_price = results[n_bidders]["second_price"]
+    rows.append(
+        f"| {n_bidders} "
+        f"| {theoretical_expected_revenue(n_bidders):.4f} "
+        f"| {first_price.mean():.4f} "
+        f"| {second_price.mean():.4f} "
+        f"| {first_price.var(ddof=1):.4f} "
+        f"| {second_price.var(ddof=1):.4f} |"
+    )
+print("\n".join(rows))
+```
 
 ## Predictions vs. results
 
