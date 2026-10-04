@@ -13,3 +13,5 @@ Dictionaries hold values under labels, called "keys". They are written with curl
 Python uses indentation to signify the loop's body, whereas R uses {}
 
 np.random.default_rng(0): 0 is the seed. default_rng is numpy's recommended randomness generation. This will be our rng, and then after we can append a .uniform, .normal, etc, to change the randomness distribution.
+
+.var(ddof=1): numpy uses ddof of 0 by default, so specify where applicable.

@@ -8,6 +8,8 @@ This is for plotting the average revenue of both first and second priced auction
 
 ## plot_revenue_histograms
 
-Plots two overlayed histograms of every revenue for one single n. Only outlines so that they do not block each other. It takes in the result from simulate_across_n again, as well as an amount of n, set to 2 by default. The amount of bidders must be within the dictionary. There are 50 separate bins, made by 51 line segments, all from 0 to 1, so that they can be easily compared between each other. This will do a good job of explaining the variance between the two auction types. Once again, only returns a figure to allow for later decision on if it should be rendered, saved, etc.
+Plots two overlayed histograms of every revenue for one single n. Only outlines so that they do not block each other. It takes in the result from simulate_across_n again, as well as an amount of n, set to 2 by default. The amount of bidders must be within the dictionary. There are 50 separate bins, made by 51 edges, all from 0 to 1, so that they can be easily compared between each other. This will do a good job of explaining the variance between the two auction types. Once again, only returns a figure to allow for later decision on if it should be rendered, saved, etc.
 
 ## plot_revenue_variance
+
+Similar to plot_mean_revenue, it takes in the same output arguement, and plots variance against the amount of bidders. There will be two lines, for first and second priced auctions, and a point on those lines represent the variance that occured at the given n_bidders. We use .var with m-1 degrees of freedom to calculate the variance. We use m-1 because we know what the last deviation is because it is pinned down by the sample mean.

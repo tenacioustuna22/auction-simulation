@@ -63,7 +63,22 @@ b. How does each format's variance change as n goes from 2 to 5 to 10?
 
 ## Setup
 
-*Code added after predictions are recorded.*
+```{python}
+#| label: setup
+import numpy as np
+
+from auction_sim.plots import (
+    plot_mean_revenue,
+    plot_revenue_histograms,
+    plot_revenue_variance,
+)
+from auction_sim.simulate import simulate_across_n
+from auction_sim.theory import theoretical_expected_revenue
+
+SEED = 2026
+N_AUCTIONS = 100_000
+BIDDER_COUNTS = (2, 5, 10)
+```
 
 ## Results
 
