@@ -11,3 +11,11 @@ Import all of our needed functions and dependancies. Create the label for this c
 This code chunk is running the simulation, across every auction, for every bidder count, for the specified seed. It is important to note that rng was generated outside of simulate_across_n, so that bidder counts still get fresh draws, while still being reproducible.The result will be the simulate_across_n dictionary output, which we will then later use to investigate our results.
 
 ## summary-table
+
+Now we are summarizing the results. Specify to Quarto we want the output as is so that it is treated as text, which will then be read as Markdown and formatted into HTML. Title at the top describes what everything proceeding row is for. Within a for loop iterating over every n_bidders. Define first_price and second_price so that they are easily callible. Then disply the amount of bidders, the expected revenue at that amount, then the means and variances, all rounded to 4 decimal places. After the for loop, join the rows together, making a new line for every n_bidder.
+
+## plot-mean-revenue
+
+## plot-revenue-histograms
+
+## plot-revenue-variance

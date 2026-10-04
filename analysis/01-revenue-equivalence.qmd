@@ -110,6 +110,30 @@ for n_bidders in BIDDER_COUNTS:
 print("\n".join(rows))
 ```
 
+### Mean revenue
+
+```{python}
+#| label: plot-mean-revenue
+fig = plot_mean_revenue(results)
+fig.savefig("../output/mean-revenue.png", dpi=150, bbox_inches="tight")
+```
+
+### Revenue distribution at n = 2
+
+```{python}
+#| label: plot-revenue-histograms
+fig = plot_revenue_histograms(results, n_bidders=2)
+fig.savefig("../output/revenue-histograms-n2.png", dpi=150, bbox_inches="tight")
+```
+
+### Revenue variance
+
+```{python}
+#| label: plot-revenue-variance
+fig = plot_revenue_variance(results)
+fig.savefig("../output/revenue-variance.png", dpi=150, bbox_inches="tight")
+```
+
 ## Predictions vs. results
 
 *For each prediction above: what happened, whether you were right, and what you learned where you weren't.*
