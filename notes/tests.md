@@ -70,3 +70,11 @@ Ensure the dictionaries work properly with multiple bidder amounts, and checks p
 
 ### test_simulate_across_n_continues_the_generator
 Make sure that we are drawing fresh numbers from rng when we call it again later. Do this by using the same seed for both a simulation across n for 2 and 5 bidders, as well as just a simulation of 5 bidders. We make sure that the revenues for the second price auction for 5 bidders is not equal from both the across_n and paired simulations.
+
+## test_diagnostics.py
+
+### test_z_score_hand_worked_example
+
+### test_z_score_is_zero_when_mean_equals_expected
+
+### test_z_score_is_negative_below_expected
