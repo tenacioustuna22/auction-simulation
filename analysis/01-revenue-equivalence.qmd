@@ -134,6 +134,26 @@ fig = plot_revenue_variance(results)
 fig.savefig("../output/revenue-variance.png", dpi=150, bbox_inches="tight")
 ```
 
+## Robustness check
+
+The main results use one seed (2026). At n = 2, the first-price mean landed about 2.9 standard errors below the formula. To check whether that is chance, the whole simulation is rerun under 10 pre-chosen seeds (1 through 10), and the z-score, (simulated mean − formula) / standard error, is computed for every n and format: 60 z-scores in total.
+
+### Predictions
+
+*Written before the check runs.*
+
+a. Roughly how many z-scores do we expect to fall within ±2? ±3?
+
+>  at 95%, 0.05 * 60, it would be reasonable to expect about 3 z-scores ±2. At 99.7%, We should not expect any z-scores to fall ±3, or one only about 18% of the time.
+
+b. Should the z-scores be centered on 0, or lean one way? Should first-price and second-price behave differently?
+
+> As always the z-scores should be centered on 0, and not lean one way or the other. However first and second price z-scores are likely corrolated for one simulation, as they use the same values between one another (simulate_paired in simulate.py). They should behave about the same, as their only theoretical difference lies in variance, which is accounted for when calculating z-score.
+
+c. What result would make you suspect a bug or a wrong formula, rather than chance?
+
+> I think that the biggest indicator would be if the z-scores did not converge to near 0, as that would mean the expected revenues, are higher or lower than expected. 
+
 ## Predictions vs. results
 
 *For each prediction above: what happened, whether you were right, and what you learned where you weren't.*
