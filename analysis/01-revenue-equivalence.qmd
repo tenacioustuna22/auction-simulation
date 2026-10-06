@@ -67,6 +67,7 @@ b. How does each format's variance change as n goes from 2 to 5 to 10?
 #| label: setup
 import numpy as np
 
+from auction_sim.diagnostics import z_score
 from auction_sim.plots import (
     plot_mean_revenue,
     plot_revenue_histograms,
@@ -152,7 +153,53 @@ b. Should the z-scores be centered on 0, or lean one way? Should first-price and
 
 c. What result would make you suspect a bug or a wrong formula, rather than chance?
 
-> I think that the biggest indicator would be if the z-scores did not converge to near 0, as that would mean the expected revenues, are higher or lower than expected. 
+> I think that the biggest indicator would be if the z-scores did not converge to near 0, as that would mean the expected revenues, are higher or lower than expected.
+
+### Results
+
+```{python}
+#| label: robustness-z-scores
+ROBUSTNESS_SEEDS = range(1, 11)
+COLUMNS = [
+    (n_bidders, auction_type)
+    for n_bidders in BIDDER_COUNTS
+    for auction_type in ("first_price", "second_price")
+]
+
+z_table = np.zeros((len(ROBUSTNESS_SEEDS), len(COLUMNS)))
+for row, seed in enumerate(ROBUSTNESS_SEEDS):
+    seed_results = simulate_across_n(
+        np.random.default_rng(seed), BIDDER_COUNTS, N_AUCTIONS
+    )
+    for col, (n_bidders, auction_type) in enumerate(COLUMNS):
+        z_table[row, col] = z_score(
+            seed_results[n_bidders][auction_type],
+            theoretical_expected_revenue(n_bidders),
+        )
+```
+
+```{python}
+#| label: robustness-table
+#| output: asis
+header = "| Seed | " + " | ".join(
+    f"n = {n_bidders}, {auction_type.replace('_', '-')}"
+    for n_bidders, auction_type in COLUMNS
+) + " |"
+lines = [header, "|---" * (len(COLUMNS) + 1) + "|"]
+for seed, z_row in zip(ROBUSTNESS_SEEDS, z_table):
+    lines.append(f"| {seed} | " + " | ".join(f"{z:+.2f}" for z in z_row) + " |")
+
+within_2 = np.sum(np.abs(z_table) <= 2)
+beyond_3 = np.sum(np.abs(z_table) > 3)
+lines += [
+    "",
+    f"- Within ±2: {within_2} of {z_table.size} ({within_2 / z_table.size:.0%})",
+    f"- Beyond ±3: {beyond_3}",
+    f"- Average z, first-price: {z_table[:, 0::2].mean():+.2f}",
+    f"- Average z, second-price: {z_table[:, 1::2].mean():+.2f}",
+]
+print("\n".join(lines))
+```
 
 ## Predictions vs. results
 

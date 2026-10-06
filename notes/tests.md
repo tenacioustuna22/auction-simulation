@@ -33,6 +33,7 @@ Ensures that the bids for truthful_bid are equal to the bidder's values because 
 ### test_truthful_bid_returns_copy
 Tests to ensure that the truthful_bid makes a copy of the values instead of using the same array. Does this by modifying one of the first observation of the truthful_bid array, and then checking that same position in the values array.
 
+
 ## test_formats.py
 
 
@@ -51,7 +52,9 @@ Test to make sure that the order of the array remains the same even after findin
 ### test_revenue_has_one_entry_per_auction
 Ensure that every auction only has one number for revenue, a 1D array. Does this by checking the shape of the resulting revenue arrays from first and second price auctions, being the length equal to the amount of auctions, and the empty y axis means just one dimension.
 
+
 ## test_simulate.py
+
 
 ### test_run_auctions_applies_strategy_then_format
 Making sure that the function run_auctions properly calculates the bids, and then the revenue by calculating by hand.
@@ -71,10 +74,15 @@ Ensure the dictionaries work properly with multiple bidder amounts, and checks p
 ### test_simulate_across_n_continues_the_generator
 Make sure that we are drawing fresh numbers from rng when we call it again later. Do this by using the same seed for both a simulation across n for 2 and 5 bidders, as well as just a simulation of 5 bidders. We make sure that the revenues for the second price auction for 5 bidders is not equal from both the across_n and paired simulations.
 
+
 ## test_diagnostics.py
 
+
 ### test_z_score_hand_worked_example
+(3-2)/sqrt(0.5) = sqrt(2). Testing that our function will give us the correct z-score by making sure the calculation is what we know the value to be by using assert_allclose because flouting-point rounding.
 
 ### test_z_score_is_zero_when_mean_equals_expected
+Tests that when the mean = E[revenue], the z-score = 0.
 
 ### test_z_score_is_negative_below_expected
+Tests that we get negative z scores when the mean is below the E[revenue].
