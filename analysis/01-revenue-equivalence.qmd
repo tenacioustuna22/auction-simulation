@@ -111,6 +111,29 @@ for n_bidders in BIDDER_COUNTS:
 print("\n".join(rows))
 ```
 
+### Sampling error
+
+```{python}
+#| label: sampling-error-table
+#| output: asis
+rows = [
+    "| n | Format | Mean − formula | Standard error | z |",
+    "|---|---|---|---|---|",
+]
+for n_bidders in BIDDER_COUNTS:
+    expected = theoretical_expected_revenue(n_bidders)
+    for auction_type in ("first_price", "second_price"):
+        revenue = results[n_bidders][auction_type]
+        standard_error = revenue.std(ddof=1) / np.sqrt(revenue.size)
+        rows.append(
+            f"| {n_bidders} | {auction_type.replace('_', '-')} "
+            f"| {revenue.mean() - expected:+.5f} "
+            f"| {standard_error:.5f} "
+            f"| {z_score(revenue, expected):+.2f} |"
+        )
+print("\n".join(rows))
+```
+
 ### Mean revenue
 
 ```{python}
@@ -207,15 +230,15 @@ print("\n".join(lines))
 
 a. Expected revenue formula, (n − 1) / (n + 1), the same for both formats:
 
->
+> Confirmed correct after investigating outlying z-score of -2.87 for the first priced auction with 2 bidders by running a robustness check of 10 different seeds.
 
 b. Numerical predictions for n = 2, 5, 10:
 
->
+> All correct
 
 c. How close the simulated means came, and what counts as "too far":
 
->
+> By calculating the standard error, we see that 0.03 was too leniant of a guess. At 100,000 auctions, the highest standard error, for the 2 bidder second priced auction is only 0.00075.
 
 ### 2. Distribution of revenue at n = 2
 
@@ -245,8 +268,14 @@ b. How variance changes as n goes from 2 to 5 to 10:
 
 ### Robustness check
 
-a. Our resulting 10 seeds gave no z-scores more than 2 standard errors above or below the mean. At 60 independent trials, that would be cause for concern. However, first and second priced auctions with the same bidder amounts, under the same seed are not independent, as they both use the same valuations. This, along with our robustness check being for making sure revenues were not deviating too commonly, the opposite issue as here, it is reasonable to conclude that our simulations are working properly.
+a. 
 
-b. Correct, both in that the z-scores are centered around 0, and that the z-scores between auctions would be corrolated, due to them using the same values. Their z-scores also behaved similarly.
+> Our resulting 10 seeds gave no z-scores more than 2 standard errors above or below the mean. At 60 independent trials, that would be cause for concern. However, first and second priced auctions with the same bidder amounts, under the same seed are not independent, as they both use the same valuations. This, along with our robustness check being for making sure revenues were not deviating too commonly, the opposite issue as here, it is reasonable to conclude that our simulations are working properly.
 
-c. The z-scores did converge to 0, leading me to conclude that the z-score from our first test was by chance.
+b. 
+
+> Correct, both in that the z-scores are centered around 0, and that the z-scores between auctions would be corrolated, due to them using the same values. Their z-scores also behaved similarly.
+
+c. 
+
+> The z-scores did converge to 0, leading me to conclude that the z-score from our first test was by chance.
