@@ -47,5 +47,6 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - [x] Experiment 1: simulation code, tests (19 passing), plots, and analysis chunks written; notes complete
 - [x] Experiment 1: rendered; robustness check (10 seeds) added; auction-by-auction comparison added
 - [x] Experiment 1: "Predictions vs. results" written; README updated with findings
-- [ ] Optional: publish the rendered HTML (e.g., GitHub Pages); the `.html` is currently gitignored
+- [x] Reports render into `docs/` (self-contained HTML, landing page `index.qmd`) via `quarto render`; committed
+- [ ] Publish: when Matthew decides, make the repo public and enable GitHub Pages from `main` /docs (repo is private until then)
 - [ ] Experiment 2: reserve prices (start with predictions)
