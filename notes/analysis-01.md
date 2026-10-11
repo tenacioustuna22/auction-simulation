@@ -27,6 +27,7 @@ Plotting the two revenue histograms at specifically n = 2.
 Plotting the variance in revenue between the two auction types.
 
 ## auction-by-auction-table
+This is to check if the first and second price's individual auctions give the same revenue for any single one. We create the table as is, and then the titles for the columns. After that we loop through all of the different bidder counts, 2, 5, and 10 here, and then create the difference variable, which is every first priced auction's revenue subtracted by the second price's revenue. Then we create a row for the specific bidder count, and using mean we find the share of the auctions that first price revenue was higher with difference > 0, and the amount of the time second priced revenue was higher with difference < 0. We take all of the auctions that gave the same revenue aswell, and the average difference to 5 decimal places. That gets iterated through for every bidder count, and then we join those rows together.
 
 ## robustness-z-scores
 First we create 1-10 as seeds. We then make a for loop for both the specified bidder_counts, 2, 5, and 10, as well a nested for loop for the different auction types, first and second. Those will make up the columns, with the seeds making up the rows. We first simulate_across_n with the generator from that seed, and then use those computed revenues to compute the z-score for each of those 6 columns, writing the result into the appropriate cell.

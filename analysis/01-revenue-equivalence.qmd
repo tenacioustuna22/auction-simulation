@@ -59,6 +59,10 @@ b. How does each format's variance change as n goes from 2 to 5 to 10?
 
 ### 4. Auction-by-auction comparison
 
+Both formats use the same value draws. In a single auction, will the two formats produce the same revenue? If not, what determines which one is higher in that auction?
+
+*(Question text restored after results; it was accidentally replaced when the answer was written. The answer below is unchanged.)*
+
 > No although their expected revenue is the same they will almost never produce the same revenue for any given single auction. This is because the amount the first price winner shades down must be exactly equal to the second price auction's second highest bid.
 
 ## Setup
@@ -286,9 +290,9 @@ b. How variance changes as n goes from 2 to 5 to 10:
 
 ### 4. Auction-by-auction comparison
 
-*Needs the auction-by-auction chunk before this can be answered.*
+Same revenue in a single auction, and what determines which format is higher:
 
-> 
+> The prediction of the two auction types not producing the same revenue in any given single auction is correct. This is because the first price's highest bid would have to equal exactly the second price's highest value, which is unlikely to happen when they are float point values (not entirely sure how numpy does it for uniform distribution). However more interestingly, we can see that at bidder counts of 5 and 10, second priced auctions are significantly more likely to have a higher revenue than first priced auctions, although they still have the same revenue on average. We know first price auction's revenue is ((n-1)/n)v1, and second price auction's revenue is v2, with v1 being the highest value, and v2 being the second highest. Setting ((n-1)/n)/v1 > v2, we can see when first priced auctions give higher revenue. Rearranging, we get (v1-v2) > (v1/n). This claims that the first priced auction has higher revenue when the gap between the two values is greater than the highest value divided by n. This shows that first priced auctions win when the gap between the bidders is greater than the highest bidder's shading, and second price is better off when the values are close. The reason that second price comes higher more often is because these gaps are skewed, in that most are smaller than average, but a few are significantly bigger. Showing that second priced auctions win by small amounts more often, but first priced auctions are better off by more win they are better. Another important note, at n = 2, v1 - v2 > v1/2, meaning that first priced is better off when v2 is half of v1. This happens exactly half the time with two uniformly distributed values, so the statement holds. 
 
 ### Robustness check
 
