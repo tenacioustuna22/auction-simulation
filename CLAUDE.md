@@ -45,5 +45,7 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - [x] Experiment 1: project setup
 - [x] Experiment 1: predictions recorded (committed before any code)
 - [x] Experiment 1: simulation code, tests (19 passing), plots, and analysis chunks written; notes complete
-- [ ] Experiment 1: render `analysis/01-revenue-equivalence.qmd` (not yet run; no one has seen results), then compare results to predictions
-- [ ] Experiment 1: write up "Predictions vs. results", update README
+- [x] Experiment 1: rendered; robustness check (10 seeds) added; auction-by-auction comparison added
+- [x] Experiment 1: "Predictions vs. results" written; README updated with findings
+- [ ] Optional: publish the rendered HTML (e.g., GitHub Pages); the `.html` is currently gitignored
+- [ ] Experiment 2: reserve prices (start with predictions)
