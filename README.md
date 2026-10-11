@@ -46,7 +46,9 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pytest
-quarto render analysis/01-revenue-equivalence.qmd
+quarto render
 ```
+
+`quarto render` runs every analysis and writes the finished reports, as self-contained HTML files, to `docs/`.
 
 All simulations use a fixed seed through `numpy.random.default_rng`, so results are reproducible.

@@ -1,0 +1,5 @@
+project:
+  output-dir: docs
+  render:
+    - index.qmd
+    - analysis/01-revenue-equivalence.qmd

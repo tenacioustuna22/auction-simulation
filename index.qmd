@@ -1,0 +1,19 @@
+---
+title: "Auction Simulation Lab"
+author: "Matthew Canfield"
+format:
+  html:
+    embed-resources: true
+---
+
+Monte Carlo simulations of auction formats, built to test auction-theory predictions against simulated data. Each experiment starts with predictions written and committed before any code is run, then compares them with the results.
+
+## Experiments
+
+1. [**Revenue equivalence**](analysis/01-revenue-equivalence.html): first-price vs. second-price sealed-bid auctions with independent Uniform(0,1) private values.
+2. Reserve prices *(planned)*
+3. Risk aversion *(planned)*
+4. Common values and the winner's curse *(planned)*
+5. Position auctions for search ads *(planned)*
+
+Code, tests, and notes: [GitHub repository](https://github.com/tenacioustuna22/auction-simulation).
