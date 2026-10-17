@@ -195,7 +195,7 @@ The main results use one seed (2026). At n = 2, the first-price mean landed abou
 
 *Written before the check runs.*
 
-a. Roughly how many z-scores do we expect to fall within ±2? ±3?
+a. About how many z-scores do we expect to fall within ±2? ±3?
 
 >  at 95%, 0.05 * 60, it would be reasonable to expect about 3 z-scores ±2. At 99.7%, We should not expect any z-scores to fall ±3, or one only about 18% of the time.
 
