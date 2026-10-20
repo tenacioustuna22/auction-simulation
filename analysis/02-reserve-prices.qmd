@@ -1,0 +1,121 @@
+---
+title: "Experiment 2: Reserve Prices"
+subtitle: "Second-price and first-price sealed-bid auctions with a reserve, independent Uniform(0,1) private values"
+author: "Matthew Canfield"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+---
+
+## Predictions
+
+*Written before any simulation code exists, for both parts.*
+
+**Setup.** n bidders (n = 2, 5, 10) with independent Uniform(0,1) private values. The seller sets a reserve price r: a bid below r cannot win, and if no bid reaches r the item goes unsold and the seller gets 0 (the seller places no value on keeping it). The reserve is announced in advance, so every bidder knows r before bidding. The reserve is varied from 0 (no reserve) to 1, with 100,000 auctions per n, reusing the same value draws at every reserve level so reserves can be compared on identical auctions.
+
+- **Part A, second-price:** bidders bid their true value. The highest bidder wins if their value is at least r, and pays the larger of r and the second-highest bid.
+- **Part B, first-price:** the highest bidder wins if their bid is at least r, and pays their own bid. Bidders use the equilibrium bidding strategy for a first-price auction with reserve r.
+
+### Part A: second-price with a reserve
+
+#### 1. The optimal reserve
+
+a. Where is the revenue-maximizing reserve for n = 2, 5, and 10? Does it depend on n? Show your reasoning or derivation.
+
+> On a uniform distribution of [0,1], theory claims that the optimal reserve price is r = (1-u)/2, with u being the seller's valuation of the item. The reserve price is independent of n, so it should remain the same regardless of how many bidders are in the auction. Also, in this case the seller's valuation of the item is u = 0. This means that our optimal reserve price is 1/2, regardless of the number of bidders.
+
+b. Numerical predictions:
+
+| n | Optimal reserve | Expected revenue at that reserve | Expected revenue with no reserve | Gain |
+|---|---|---|---|---|
+| 2 |1/2 |5/12 |1/3 |1/12 |
+| 5 |1/2 |67/99 |66/99 |1/99 |
+| 10 |1/2 |9/11 |9/11 |0 |
+
+Reasoning behind expected revenue at reserve estimations:
+
+> I suspect the probabilities for each outcome are as follows:
+>
+> Probability of no sale, P(v1 < r) = (r^n)
+>
+> Probability of a sale at r, P(v2 < r < v1) = (r^(n-1))
+>
+> Probability of a sale at v2, P(r < v2) = (1 - r^n - r^(n-1))
+
+
+> n = 2: P(v1 < r) = 1/4, P(v2 < r < v1) = 1/2, and P(r < v2) = 1/4. I suspect the expected revenue when sold at v2 is the same as a second priced auction uniform on [.5, 1], in which its expected value would be 2/3. Summing, we get 1/4(0) + 1/2(1/2) + 1/4(2/3) = 5/12.
+>
+> n = 5: P(v1 < r) = 1/32, P(v2 < r < v1) = 1/16, and P(r < v2) = 29/32. This means the vast majority of the time the item will be sold in the same way as before the reserve price was set. Overall, I suspect revenue to only be maybe 1/100 higher than with no reserve.
+>
+> n = 10: P(v1 < r) = 1/1024, P(v2 < r < v1) = 1/512, and P(r < v2) = 1021/1024. At n = 10, the overwhelming majority will be sold at v2, to a point in which I do not think we will see any noticable difference, possibly not even past being able to distinguish the impact from variance.
+
+c. How will you judge whether the simulated optimum and revenues agree with your predictions? What counts as "too far"?
+
+> n = 2: Because I got an exact calculation for the n = 2 simulation, using the results from the first experiement, the standard error came out to about 0.00075. Because that does not include reserve prices, I will say that for n = 2, anything past 0.002 would be too far.
+> 
+> n = 5: This was a much more ballpark guess, not using exact figures, so I will give myself more leeway. I will consider my prediction incorrect if the gain exceeds 2/100 by more than 2 standard errors.
+>
+> n = 10: I am confident that the impact of the reserve price here will be negligible, although I am not as confident in my claim that it would not be able to be distinguished from variance. Overall, I would consider my prediction incorrect if the gain exceeds 0.001 by more than 2 standard errors.
+
+#### 2. Revenue as a function of the reserve
+
+Describe the curve of expected revenue against r, from r = 0 to r = 1, for each n. Is it flat or sharply peaked near the optimum? What happens at r = 1? How do the curves for different n differ?
+
+> n = 2: I suspect that revenue will begin at 1/3, same as no reserve price, then rise gradually to 5/12 when r = 1/2. After that it will drop off steeply until at r = 1 when it revenue = 0.
+>
+> n = 5: I think the graph will have the same general shape as n = 2, but will both be much less pronounced because the gain is less, and will peak around 67/99ths at r = 1/2. I also suspect the drop off will be steeper as r approaches 1.
+> 
+> n = 10: This graph will be pretty much flat at 9/11ths, this will have the steepest drop off of the three.
+
+#### 3. Size of the gain
+
+Does the revenue gain from the optimal reserve grow or shrink as n increases? Why?
+
+> I suspect the gain will shrink as n increases. As I explained in 1b, as n increases the majority of auctions are sold at price v2, where the reserve price has no impact. Because of this I suspect there will be less gain, since the reserve price is irrelevant in an increasing number of auctions as n increases.
+
+#### 4. Unsold items
+
+At the optimal reserve, roughly what share of auctions end with the item unsold, for each n?
+
+> This is the probabilities that v1 < r, as mentioned in part b. It follows the equation: (r^n). Thus: 
+> 
+> n = 2: 1/4 
+>
+> n = 5: 1/32 
+>
+> n = 10: 1/1024
+
+#### 5. Where the gain comes from
+
+When the reserve raises the seller's revenue, where does the extra money come from, and what is lost in exchange?
+
+> The extra revenue comes from the highest bidder paying the reserve price, rather than the second highest bid. However, revenue is also lost for the seller when the reserve price is higher than the highest bid, as no one pays for the item.
+
+### Part B: first-price with a reserve
+
+#### 6. Bidding with a reserve
+
+Compared with a first-price auction without a reserve, do bidders bid more, less, or the same? Which bidders change their bids the most: those with values just above r, or those with high values? What happens to bidders with values below r?
+
+> Bidders will shade down less when there is a reserve price, thus bidding more. The bidders closest to the reserve price will shade down proportionally less, due to there being less room for them to shade down into before crossing the reserve price. Bidders with values that fall below r will drop out of the auction, as in order to win they would have to endure a negative payoff.
+
+#### 7. Revenue equivalence with a reserve
+
+At the same reserve r, will first-price and second-price auctions produce the same expected revenue? Will they have the same optimal reserve?
+
+> I suspect that the first and second-priced auctions should both have the same optimal reserve, as well as the same expected revenue, although I do not have much to back up this guess other than the expected revenues remained the same previously, and I do not have reason to think that reserve prices would change that fact.
+
+## Setup
+
+*Code added after predictions are recorded.*
+
+## Results
+
+*Added after the simulation runs.*
+
+## Predictions vs. results
+
+*For each prediction above: what happened, whether you were right, and what you learned where you weren't.*
