@@ -170,3 +170,68 @@ def plot_revenue_variance(results: dict[int, dict[str, np.ndarray]]) -> Figure:
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False)
     return fig
+
+
+def plot_revenue_vs_reserve(
+    reserves: np.ndarray,
+    mean_revenue: dict[int, np.ndarray],
+    bands: dict[int, tuple[float, float, float]],
+    predicted_reserve: float | None = None,
+    color: str = SECOND_PRICE_COLOR,
+) -> Figure:
+    """Mean revenue against the reserve price, one panel per number of bidders.
+
+    Each panel has its own vertical scale, since revenue levels differ a lot
+    across n. The shaded band marks the reserves statistically tied with the
+    best one, and the dotted line marks revenue with no reserve.
+
+    Args:
+        reserves: The reserve prices tried.
+        mean_revenue: Mean revenue at each reserve, keyed by number of bidders.
+        bands: Output of ``best_reserve_band`` for each number of bidders.
+        predicted_reserve: If given, drawn as a dashed vertical line.
+        color: Line color for the revenue curve.
+
+    Returns:
+        The figure.
+    """
+    bidder_counts = list(mean_revenue)
+    fig, axes = plt.subplots(
+        1, len(bidder_counts), figsize=(4 * len(bidder_counts), 3.6), sharex=True
+    )
+    for ax, n_bidders in zip(np.atleast_1d(axes), bidder_counts):
+        revenue = mean_revenue[n_bidders]
+        best, low, high = bands[n_bidders]
+        ax.axvspan(low, high, color=color, alpha=0.15, linewidth=0, label="Tied with best")
+        ax.axhline(
+            revenue[0], color=THEORY_COLOR, linestyle=":", linewidth=1.2, label="No reserve"
+        )
+        if predicted_reserve is not None:
+            ax.axvline(
+                predicted_reserve,
+                color=THEORY_COLOR,
+                linestyle="--",
+                linewidth=1.2,
+                label="Predicted optimum",
+            )
+        ax.plot(reserves, revenue, color=color, linewidth=2, label="Mean revenue")
+        ax.plot(
+            best,
+            revenue[int(np.argmax(revenue))],
+            marker="o",
+            markersize=8,
+            color=color,
+            linestyle="none",
+            label="Best reserve",
+        )
+        ax.set_xlim(0, 1)
+        ax.set_ylim(bottom=0)
+        ax.set_title(f"n = {n_bidders}")
+        ax.set_xlabel("Reserve price")
+        ax.grid(color=GRID_COLOR, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    np.atleast_1d(axes)[0].set_ylabel("Mean revenue")
+    np.atleast_1d(axes)[0].legend(frameon=False, fontsize=8, loc="lower left")
+    fig.tight_layout()
+    return fig

@@ -2,7 +2,11 @@
 
 import numpy as np
 
-from auction_sim.strategies import first_price_equilibrium_bid, truthful_bid
+from auction_sim.strategies import (
+    first_price_equilibrium_bid,
+    truthful_bid,
+    truthful_bid_with_reserve,
+)
 
 
 def test_first_price_bid_two_bidders() -> None:
@@ -39,5 +43,14 @@ def test_truthful_bid_returns_copy() -> None:
     """Changing the bids does not change the values."""
     values = np.array([[0.8, 0.4], [0.6, 1.0]])
     bids = truthful_bid(values)
+    bids[0, 0] = 999.0
+    assert values[0, 0] == 0.8
+
+
+def test_truthful_bid_with_reserve_ignores_reserve() -> None:
+    """With a reserve, truthful bids are still the values, returned as a copy."""
+    values = np.array([[0.8, 0.4], [0.6, 1.0]])
+    bids = truthful_bid_with_reserve(values, 0.5)
+    np.testing.assert_array_equal(bids, values)
     bids[0, 0] = 999.0
     assert values[0, 0] == 0.8

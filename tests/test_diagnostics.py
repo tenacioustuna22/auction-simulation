@@ -2,7 +2,13 @@
 
 import numpy as np
 
-from auction_sim.diagnostics import z_score
+from auction_sim.diagnostics import (
+    best_reserve_band,
+    second_price_reserve_breakdown,
+    standard_error,
+    z_score,
+)
+from auction_sim.formats import second_price_revenue, second_price_revenue_with_reserve
 
 
 def test_z_score_hand_worked_example() -> None:
@@ -21,3 +27,54 @@ def test_z_score_is_negative_below_expected() -> None:
     """A mean below the expected value gives a negative z-score."""
     revenue = np.array([1.0, 2.0, 3.0])
     assert z_score(revenue, expected=2.5) < 0
+
+
+def test_standard_error_hand_worked_example() -> None:
+    """Standard deviation sqrt(2.5) over sqrt(5) gives sqrt(0.5)."""
+    np.testing.assert_allclose(
+        standard_error(np.array([1.0, 2.0, 3.0, 4.0, 5.0])), np.sqrt(0.5)
+    )
+
+
+def test_best_reserve_band_ties_and_clear_losers() -> None:
+    """An identical row is tied with the best; a row far below is not."""
+    revenue = np.array(
+        [
+            [0.0, 0.0, 0.0, 0.0],
+            [1.0, 1.2, 0.8, 1.0],
+            [1.0, 1.2, 0.8, 1.0],
+        ]
+    )
+    best, low, high = best_reserve_band(revenue, [0.0, 0.1, 0.2])
+    assert best == 0.1
+    assert (low, high) == (0.1, 0.2)
+
+
+def test_reserve_breakdown_hand_worked_example() -> None:
+    """One auction sold at the reserve, one unaffected, one unsold."""
+    values = np.array([[0.9, 0.3], [0.9, 0.7], [0.4, 0.2]])
+    breakdown = second_price_reserve_breakdown(values, 0.5)
+    np.testing.assert_allclose(
+        [
+            breakdown["share_unsold"],
+            breakdown["share_sold_at_reserve"],
+            breakdown["share_unaffected"],
+        ],
+        [1 / 3, 1 / 3, 1 / 3],
+    )
+    np.testing.assert_allclose(breakdown["change_from_sold_at_reserve"], 0.2 / 3)
+    np.testing.assert_allclose(breakdown["change_from_unsold"], -0.2 / 3)
+
+
+def test_reserve_breakdown_adds_up_to_total_change() -> None:
+    """The two contributions sum to the change in mean revenue from the reserve."""
+    values = np.random.default_rng(1).uniform(size=(5_000, 4))
+    breakdown = second_price_reserve_breakdown(values, 0.5)
+    total_change = (
+        second_price_revenue_with_reserve(values, 0.5).mean()
+        - second_price_revenue(values).mean()
+    )
+    np.testing.assert_allclose(
+        breakdown["change_from_unsold"] + breakdown["change_from_sold_at_reserve"],
+        total_change,
+    )

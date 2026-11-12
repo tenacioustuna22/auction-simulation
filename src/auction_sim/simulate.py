@@ -94,3 +94,30 @@ def simulate_across_n(
     for n_bidders in bidder_counts:
         results[n_bidders] = simulate_paired(rng, n_auctions, n_bidders, value_dist)
     return results
+
+
+def reserve_sweep(
+    values: np.ndarray,
+    reserves: Sequence[float],
+    strategy: Callable[[np.ndarray, float], np.ndarray],
+    auction_format: Callable[[np.ndarray, float], np.ndarray],
+) -> np.ndarray:
+    """Revenue in every auction at every reserve level, on one set of values.
+
+    The same value draws are used at every reserve, so any two reserves can be
+    compared auction by auction.
+
+    Args:
+        values: Array of shape (n_auctions, n_bidders) of private values.
+        reserves: Reserve prices to try, such as ``np.linspace(0, 1, 101)``.
+        strategy: Bidding strategy with signature ``(values, reserve) -> bids``.
+        auction_format: Auction format with signature
+            ``(bids, reserve) -> revenue``.
+
+    Returns:
+        Array of shape (len(reserves), n_auctions). Row i holds the revenue of
+        every auction under ``reserves[i]``.
+    """
+    return np.stack(
+        [auction_format(strategy(values, reserve), reserve) for reserve in reserves]
+    )

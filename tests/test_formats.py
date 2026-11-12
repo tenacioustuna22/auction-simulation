@@ -2,7 +2,11 @@
 
 import numpy as np
 
-from auction_sim.formats import first_price_revenue, second_price_revenue
+from auction_sim.formats import (
+    first_price_revenue,
+    second_price_revenue,
+    second_price_revenue_with_reserve,
+)
 
 
 def test_first_price_revenue_is_highest_bid() -> None:
@@ -36,3 +40,19 @@ def test_revenue_has_one_entry_per_auction() -> None:
     bids = np.random.default_rng(0).uniform(size=(1_000, 5))
     assert first_price_revenue(bids).shape == (1_000,)
     assert second_price_revenue(bids).shape == (1_000,)
+
+
+def test_second_price_with_reserve_cases() -> None:
+    """Winner pays max(reserve, second bid); unsold (0) if no bid reaches the reserve."""
+    bids = np.array([[0.9, 0.3], [0.9, 0.7], [0.4, 0.2], [0.5, 0.1]])
+    np.testing.assert_array_equal(
+        second_price_revenue_with_reserve(bids, 0.5), [0.5, 0.7, 0.0, 0.5]
+    )
+
+
+def test_second_price_with_zero_reserve_matches_no_reserve() -> None:
+    """A reserve of 0 never binds for nonnegative bids."""
+    bids = np.random.default_rng(0).uniform(size=(1_000, 5))
+    np.testing.assert_array_equal(
+        second_price_revenue_with_reserve(bids, 0.0), second_price_revenue(bids)
+    )

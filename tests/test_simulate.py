@@ -2,9 +2,18 @@
 
 import numpy as np
 
-from auction_sim.formats import first_price_revenue
-from auction_sim.simulate import run_auctions, simulate_across_n, simulate_paired
-from auction_sim.strategies import first_price_equilibrium_bid
+from auction_sim.formats import (
+    first_price_revenue,
+    second_price_revenue,
+    second_price_revenue_with_reserve,
+)
+from auction_sim.simulate import (
+    reserve_sweep,
+    run_auctions,
+    simulate_across_n,
+    simulate_paired,
+)
+from auction_sim.strategies import first_price_equilibrium_bid, truthful_bid_with_reserve
 from auction_sim.values import uniform_values
 
 
@@ -64,3 +73,18 @@ def test_simulate_across_n_continues_the_generator() -> None:
     assert not np.array_equal(
         results[5]["second_price"], restarted["second_price"]
     )
+
+
+def test_reserve_sweep_rows_match_each_reserve() -> None:
+    """Row i is the revenue under reserves[i]; a zero reserve matches no reserve."""
+    values = uniform_values(np.random.default_rng(4), 400, 3)
+    reserves = [0.0, 0.3, 0.6]
+    revenue = reserve_sweep(
+        values, reserves, truthful_bid_with_reserve, second_price_revenue_with_reserve
+    )
+    assert revenue.shape == (3, 400)
+    np.testing.assert_array_equal(revenue[0], second_price_revenue(values))
+    for row, reserve in enumerate(reserves):
+        np.testing.assert_array_equal(
+            revenue[row], second_price_revenue_with_reserve(values, reserve)
+        )

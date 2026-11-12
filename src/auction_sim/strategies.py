@@ -1,9 +1,10 @@
 """Bidding strategies.
 
-Every function here has the same signature, ``(values) -> bids``: it takes the
-(n_auctions, n_bidders) array of private values and returns an array of bids
-with the same shape. The simulation code takes a strategy as an argument, so
-later experiments can swap in new ones.
+Strategies without a reserve have the signature ``(values) -> bids``;
+strategies for auctions with a reserve have ``(values, reserve) -> bids``.
+Either way they take the (n_auctions, n_bidders) array of private values and
+return an array of bids with the same shape. The simulation code takes a
+strategy as an argument, so later experiments can swap in new ones.
 """
 
 import numpy as np
@@ -36,3 +37,20 @@ def truthful_bid(values: np.ndarray) -> np.ndarray:
         changes the bids can never change the values.
     """
     return values.copy()
+
+
+def truthful_bid_with_reserve(values: np.ndarray, reserve: float) -> np.ndarray:
+    """Truthful bidding in a second-price auction with a reserve.
+
+    Bidding one's value stays a dominant strategy when there is a reserve, so
+    the reserve does not change the bids. It is accepted only so that every
+    reserve strategy shares the signature ``(values, reserve) -> bids``.
+
+    Args:
+        values: Array of shape (n_auctions, n_bidders) of private values.
+        reserve: Reserve price announced before bidding (unused).
+
+    Returns:
+        A copy of ``values``.
+    """
+    return truthful_bid(values)
