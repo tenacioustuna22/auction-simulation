@@ -110,6 +110,8 @@ At the same reserve r, will first-price and second-price auctions produce the sa
 
 ## Setup
 
+*Seed note.* This experiment was first run with Experiment 1's seed (2026). Because the draws happen in the same order, that reproduced Experiment 1's value draws exactly, so the two experiments were not independent. Once this was noticed, the rule "each experiment uses its own seed" was adopted and the seed was changed to 2027, decided and committed before the new run. For transparency, the original run gave no-reserve revenue of 0.3322 / 0.6667 / 0.8181 and revenue at r = 0.5 of 0.4150 / 0.6713 / 0.8182 for n = 2 / 5 / 10, with gains at r = 0.5 of +0.08285 / +0.00454 / +0.00013.
+
 ```{python}
 #| label: setup
 import numpy as np
@@ -125,7 +127,7 @@ from auction_sim.simulate import reserve_sweep
 from auction_sim.strategies import truthful_bid_with_reserve
 from auction_sim.values import uniform_values
 
-SEED = 2026
+SEED = 2027  # each experiment uses its own seed; see the seed note above
 N_AUCTIONS = 100_000
 BIDDER_COUNTS = (2, 5, 10)
 RESERVES = np.linspace(0, 1, 101)  # 0.00, 0.01, ..., 1.00

@@ -23,6 +23,7 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - Python virtual environment with requirements.txt; Git with a Python .gitignore.
 - Libraries: NumPy (draws, vectorized operations), SciPy (scipy.stats for distributions), matplotlib (plots). No pandas for Phase 2.
 - Use `numpy.random.default_rng(seed)` for reproducibility, not the legacy `np.random.seed`.
+- Each experiment uses its own seed (Experiment 1: 2026, Experiment 2: 2027), chosen and committed before that experiment runs. Never change a seed because of the results it produces.
 - Small, single-purpose functions with docstrings and type hints.
 - Keep value distributions and bidding strategies as swappable function arguments, not hardcoded, so later experiments slot in easily.
 - `notes/` holds my Experiment 1 explanations of the code and `notes/general.md`, my Python reference. New code no longer needs notes entries. Never write or rewrite my notes for me.
