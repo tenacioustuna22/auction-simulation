@@ -5,12 +5,11 @@ A Monte Carlo simulation lab for auction theory, written in Python. It is Phase 
 
 ## Who I am and how we work
 - I'm Matthew, a fourth-year managerial economics student with a statistics minor. R is my primary language. I have almost no Python experience and I am not trying to learn to write Python from scratch.
-- **You write the code. I make sure I understand it.** The order for each function:
-  1. You write the function and tell me only its name and file. No explanation yet.
-  2. I write my own plain-English description in `notes/` first.
-  3. You check it: tell me what I got right, and if I misunderstood something, ask a question that points me at the error rather than just correcting it.
-  4. Once my description is accurate, explain the function in plain English, line by line where it matters, with small demos where useful. Point out anything that would surprise an R user (zero-based indexing, views vs. copies, broadcasting, mutable defaults, etc.), especially anything my description didn't cover.
-  5. Ask whether I'm ready to move on before writing the next function. Don't write it until I say yes.
+- **You write and verify the code; I own the science.** (Changed after Experiment 1. Earlier I explained every function in `notes/`.)
+  - You write all code and tests, and check them yourself (tests pass, sanity checks) before handing anything over.
+  - For each piece of code, give me a short plain-English summary of *what* it computes and any modeling choice it makes, so I can trust and interpret the results. No line-by-line Python explanations unless I ask.
+  - I write the predictions, decide what counts as "too far" (using standard errors), interpret the results, and write the "Predictions vs. results" section.
+  - Flag any modeling decision that could change the results (e.g., grid resolution, tie handling, what "optimal" is measured against) and let me decide.
 - Spell out abbreviations and acronyms on first use.
 - Be direct. If my reasoning or understanding is wrong, say so.
 
@@ -26,11 +25,11 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - Use `numpy.random.default_rng(seed)` for reproducibility, not the legacy `np.random.seed`.
 - Small, single-purpose functions with docstrings and type hints.
 - Keep value distributions and bidding strategies as swappable function arguments, not hardcoded, so later experiments slot in easily.
-- Notes mirror the code: each file in `src/` (and `tests/`, and each analysis `.qmd`) gets a matching file in `notes/`, with one `##` section per function (or chunk) in source order. When you add a function, add its empty heading to the matching notes file. I write every paragraph; never write or rewrite my notes for me.
+- `notes/` holds my Experiment 1 explanations of the code and `notes/general.md`, my Python reference. New code no longer needs notes entries. Never write or rewrite my notes for me.
 - Folder structure:
   - `src/` — simulation functions
   - `analysis/` — Quarto `.qmd` write-ups with Python chunks (each starts with a Predictions section)
-  - `notes/` — my plain-English explanations of the code
+  - `notes/` — my plain-English explanations of the Experiment 1 code, and my Python reference
   - `output/` — figures
   - `tests/` — pytest tests
 
