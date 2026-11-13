@@ -225,10 +225,55 @@ for n_bidders, result in second_price.items():
 print("\n".join(rows))
 ```
 
-### Part B: first-price with a reserve
-
-*Code added after Part A results are reviewed.*
-
 ## Predictions vs. results
 
 *For each prediction above: what happened, whether you were right, and what you learned where you weren't.*
+
+### Part A: second-price with a reserve
+
+#### 1. The optimal reserve
+
+a. Location of the optimal reserve, and whether it depends on n:
+
+> n = 2, 5, and 10 all include 0.5 in its optimal reserve price bands, which supports the claim that the optimal price is 0.5 regardless of the bidder count. 
+
+b. Revenue at the optimal reserve, and the gain over no reserve:
+
+> The gain from adding a reserve for n = 2 was about 1/12, and the gain did diminish as the bidder count increased as I predicted.
+
+c. Did the results fall within your tolerances?
+
+> Each of my predictions was within their tolerance ranges. However at n = 5, my prediction was wrong. The true gain in this case was about 0.0053 ± 0.0003, about 19 standard errors away from my estimate. Separately, I see that my probabilities for the amount of items sold at the reserve price and that go unaffected are incorrect for n = 5 and n = 10. The correct formula is n·(1 − r)·r^(n−1), and the reason n = 2 is correct is by coincidence. Thus the correct calculations would have been:
+>
+> - n = 5: P(v₂ < r < v₁) = 5 · (1/2)⁵ = 5/32 ≈ 15.6% (simulated: 15.66%)
+> - n = 10: P(v₂ < r < v₁) = 10 · (1/2)¹⁰ = 10/1024 ≈ 0.98% (simulated: 0.99%)
+>
+> Interestingly, supporting my claim that the impact of a reserve price would be negligible when n = 10, the tied best reserve prices ranged all the way from 0 to 0.56, where the shortfall becomes statistically detectable.
+
+#### 2. Revenue as a function of the reserve
+
+> My predictions regarding the gradual increase for n = 2, followed by a drop off as the items begin to go unsold was correct. I was also correct in my prediction of the n = 5 graph being less pronounced, and that the drop off would get steeper as the bidder count increased.
+
+#### 3. Size of the gain
+
+> I was correct to hypothesize that the gain decreases as the bidder count increases. The gain from adding a reserve price is r - v2 for when an item is sold at the reserve price and -v2 when r > v1. As there are more bidders, there is less of a gap between the second highest bidder and the reserve price in second priced auctions, and thus there is less of a profit to be made from when v2 < r < v1. Not only this, but it also just becomes less likely that the reserve price will have an impact at all.
+
+#### 4. Unsold items
+
+> All of my predictions regarding the percentage of items that go unsold appear to be correct given the simulation.
+
+#### 5. Where the gain comes from
+
+> This is correct, and it also explains why the gain decreases as the bidder count increases as mentioned in part 3.
+
+### Part B: first-price with a reserve
+
+*Answered after the Part B results are in.*
+
+#### 6. Bidding with a reserve
+
+>
+
+#### 7. Revenue equivalence with a reserve
+
+>

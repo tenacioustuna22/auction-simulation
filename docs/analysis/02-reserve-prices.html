@@ -2220,9 +2220,12 @@ vertical-align: -.125em;
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
   <li><a href="#part-a-second-price-with-a-reserve-1" id="toc-part-a-second-price-with-a-reserve-1" class="nav-link" data-scroll-target="#part-a-second-price-with-a-reserve-1">Part A: second-price with a reserve</a></li>
+  </ul></li>
+  <li><a href="#predictions-vs.-results" id="toc-predictions-vs.-results" class="nav-link" data-scroll-target="#predictions-vs.-results">Predictions vs. results</a>
+  <ul class="collapse">
+  <li><a href="#part-a-second-price-with-a-reserve-2" id="toc-part-a-second-price-with-a-reserve-2" class="nav-link" data-scroll-target="#part-a-second-price-with-a-reserve-2">Part A: second-price with a reserve</a></li>
   <li><a href="#part-b-first-price-with-a-reserve-1" id="toc-part-b-first-price-with-a-reserve-1" class="nav-link" data-scroll-target="#part-b-first-price-with-a-reserve-1">Part B: first-price with a reserve</a></li>
   </ul></li>
-  <li><a href="#predictions-vs.-results" id="toc-predictions-vs.-results" class="nav-link" data-scroll-target="#predictions-vs.-results">Predictions vs. results</a></li>
   </ul>
 </nav>
 </div>
@@ -2619,14 +2622,79 @@ vertical-align: -.125em;
 </div>
 </section>
 </section>
-<section id="part-b-first-price-with-a-reserve-1" class="level3">
-<h3 class="anchored" data-anchor-id="part-b-first-price-with-a-reserve-1">Part B: first-price with a reserve</h3>
-<p><em>Code added after Part A results are reviewed.</em></p>
-</section>
 </section>
 <section id="predictions-vs.-results" class="level2">
 <h2 class="anchored" data-anchor-id="predictions-vs.-results">Predictions vs. results</h2>
 <p><em>For each prediction above: what happened, whether you were right, and what you learned where you weren’t.</em></p>
+<section id="part-a-second-price-with-a-reserve-2" class="level3">
+<h3 class="anchored" data-anchor-id="part-a-second-price-with-a-reserve-2">Part A: second-price with a reserve</h3>
+<section id="the-optimal-reserve-1" class="level4">
+<h4 class="anchored" data-anchor-id="the-optimal-reserve-1">1. The optimal reserve</h4>
+<ol type="a">
+<li>Location of the optimal reserve, and whether it depends on n:</li>
+</ol>
+<blockquote class="blockquote">
+<p>n = 2, 5, and 10 all include 0.5 in its optimal reserve price bands, which supports the claim that the optimal price is 0.5 regardless of the bidder count.</p>
+</blockquote>
+<ol start="2" type="a">
+<li>Revenue at the optimal reserve, and the gain over no reserve:</li>
+</ol>
+<blockquote class="blockquote">
+<p>The gain from adding a reserve for n = 2 was about 1/12, and the gain did diminish as the bidder count increased as I predicted.</p>
+</blockquote>
+<ol start="3" type="a">
+<li>Did the results fall within your tolerances?</li>
+</ol>
+<blockquote class="blockquote">
+<p>Each of my predictions was within their tolerance ranges. However at n = 5, my prediction was wrong. The true gain in this case was about 0.0053 ± 0.0003, about 19 standard errors away from my estimate. Separately, I see that my probabilities for the amount of items sold at the reserve price and that go unaffected are incorrect for n = 5 and n = 10. The correct formula is n·(1 − r)·r^(n−1), and the reason n = 2 is correct is by coincidence. Thus the correct calculations would have been:</p>
+<ul>
+<li>n = 5: P(v₂ &lt; r &lt; v₁) = 5 · (1/2)⁵ = 5/32 ≈ 15.6% (simulated: 15.66%)</li>
+<li>n = 10: P(v₂ &lt; r &lt; v₁) = 10 · (1/2)¹⁰ = 10/1024 ≈ 0.98% (simulated: 0.99%)</li>
+</ul>
+<p>Interestingly, supporting my claim that the impact of a reserve price would be negligible when n = 10, the tied best reserve prices ranged all the way from 0 to 0.56, where the shortfall becomes statistically detectable.</p>
+</blockquote>
+</section>
+<section id="revenue-as-a-function-of-the-reserve-1" class="level4">
+<h4 class="anchored" data-anchor-id="revenue-as-a-function-of-the-reserve-1">2. Revenue as a function of the reserve</h4>
+<blockquote class="blockquote">
+<p>My predictions regarding the gradual increase for n = 2, followed by a drop off as the items begin to go unsold was correct. I was also correct in my prediction of the n = 5 graph being less pronounced, and that the drop off would get steeper as the bidder count increased.</p>
+</blockquote>
+</section>
+<section id="size-of-the-gain-1" class="level4">
+<h4 class="anchored" data-anchor-id="size-of-the-gain-1">3. Size of the gain</h4>
+<blockquote class="blockquote">
+<p>I was correct to hypothesize that the gain decreases as the bidder count increases. The gain from adding a reserve price is r - v2 for when an item is sold at the reserve price and -v2 when r &gt; v1. As there are more bidders, there is less of a gap between the second highest bidder and the reserve price in second priced auctions, and thus there is less of a profit to be made from when v2 &lt; r &lt; v1. Not only this, but it also just becomes less likely that the reserve price will have an impact at all.</p>
+</blockquote>
+</section>
+<section id="unsold-items-1" class="level4">
+<h4 class="anchored" data-anchor-id="unsold-items-1">4. Unsold items</h4>
+<blockquote class="blockquote">
+<p>All of my predictions regarding the percentage of items that go unsold appear to be correct given the simulation.</p>
+</blockquote>
+</section>
+<section id="where-the-gain-comes-from-1" class="level4">
+<h4 class="anchored" data-anchor-id="where-the-gain-comes-from-1">5. Where the gain comes from</h4>
+<blockquote class="blockquote">
+<p>This is correct, and it also explains why the gain decreases as the bidder count increases as mentioned in part 3.</p>
+</blockquote>
+</section>
+</section>
+<section id="part-b-first-price-with-a-reserve-1" class="level3">
+<h3 class="anchored" data-anchor-id="part-b-first-price-with-a-reserve-1">Part B: first-price with a reserve</h3>
+<p><em>Answered after the Part B results are in.</em></p>
+<section id="bidding-with-a-reserve-1" class="level4">
+<h4 class="anchored" data-anchor-id="bidding-with-a-reserve-1">6. Bidding with a reserve</h4>
+<blockquote class="blockquote">
+
+</blockquote>
+</section>
+<section id="revenue-equivalence-with-a-reserve-1" class="level4">
+<h4 class="anchored" data-anchor-id="revenue-equivalence-with-a-reserve-1">7. Revenue equivalence with a reserve</h4>
+<blockquote class="blockquote">
+
+</blockquote>
+</section>
+</section>
 </section>
 
 </main>
