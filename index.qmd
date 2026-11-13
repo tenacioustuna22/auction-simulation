@@ -11,7 +11,7 @@ Monte Carlo simulations of auction formats, built to test auction-theory predict
 ## Experiments
 
 1. [**Revenue equivalence**](analysis/01-revenue-equivalence.html): first-price vs. second-price sealed-bid auctions with independent Uniform(0,1) private values.
-2. [**Reserve prices**](analysis/02-reserve-prices.html): the revenue-maximizing reserve in second-price and first-price auctions *(in progress)*.
+2. [**Reserve prices**](analysis/02-reserve-prices.html): the revenue-maximizing reserve in second-price and first-price auctions.
 3. Risk aversion *(planned)*
 4. Common values and the winner's curse *(planned)*
 5. Position auctions for search ads *(planned)*

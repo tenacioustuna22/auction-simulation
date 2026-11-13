@@ -35,9 +35,9 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
   - `tests/` — pytest tests
 
 ## Experiments
-1. **Revenue equivalence (current).** n bidders, private values independent Uniform(0,1). First-price: bid ((n-1)/n)·v, highest bid wins and pays its bid. Second-price: bid true value, highest bidder pays the second-highest value. 10,000+ auctions per format for n = 2, 5, 10, using the SAME value draws for both formats (paired comparison). Plots: mean revenue vs. n for both formats with the theoretical curve; overlaid revenue histograms at n = 2; revenue variance vs. n.
-2. **Reserve prices.** Optimal reserve vs. no reserve.
-3. **Risk aversion.** Bidders with constant relative risk aversion (CRRA) utility.
+1. **Revenue equivalence (done).** n bidders, private values independent Uniform(0,1). First-price: bid ((n-1)/n)·v, highest bid wins and pays its bid. Second-price: bid true value, highest bidder pays the second-highest value. 10,000+ auctions per format for n = 2, 5, 10, using the SAME value draws for both formats (paired comparison). Plots: mean revenue vs. n for both formats with the theoretical curve; overlaid revenue histograms at n = 2; revenue variance vs. n.
+2. **Reserve prices (done).** Optimal reserve vs. no reserve, second-price (Part A) then first-price (Part B), on the same draws; reserve grid in steps of 0.01, best reserve reported with its band of statistically tied reserves.
+3. **Risk aversion (next).** Bidders with constant relative risk aversion (CRRA) utility.
 4. **Common values.** Common-value component with noisy signals (winner's curse).
 5. **Later: position auctions for search ads.** Multiple ad slots with different click-through rates, generalized second-price (GSP) auction. Harder than a parameter change: GSP isn't truthful and has multiple equilibria.
 
@@ -49,4 +49,6 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - [x] Experiment 1: "Predictions vs. results" written; README updated with findings
 - [x] Reports render into `docs/` (self-contained HTML, landing page `index.qmd`) via `quarto render`; committed
 - [ ] Publish: when Matthew decides, make the repo public and enable GitHub Pages from `main` /docs (repo is private until then)
-- [ ] Experiment 2: reserve prices (start with predictions)
+- [x] Experiment 2: predictions recorded; Part A (second-price) and Part B (first-price) code, tests (37 passing), plots, and render; "Predictions vs. results" written
+- [ ] Experiment 2: README findings
+- [ ] Experiment 3: risk aversion (start with predictions)

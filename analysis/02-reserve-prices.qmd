@@ -424,12 +424,22 @@ c. Did the results fall within your tolerances?
 
 ### Part B: first-price with a reserve
 
-*Answered after the Part B results are in.*
-
 #### 6. Bidding with a reserve
 
->
+> My prediction regarding bidders shading down less, thus bidding more when a reserve price is introduced was correct. My prediction that the bidders with the valuations closest to the reserve price shading down the least was correct. It is clear to see why when looking at v = 0.5, n = 2. With no reserve they would bid 0.25, but now that the reserve price is in place they will bid 0.5, a 0.25 increase. In equilibrium, a first-price bidder bids what they'd expect to pay in a second-price auction if they won. Because of this, bidders with a large valuation change their bids less when a reserve price is enacted, since when they win, a rival usually sets the price rather than the reserve, meaning their bid would only move a little. Saying that bidders who have a valuation less than the reserve price dropping out was not a prediction, as it was coded into the behavior of the bidders, but holds regardless.
 
 #### 7. Revenue equivalence with a reserve
 
+> The results from the simulation support the claim that the expected revenue is identical for first and second priced auctions, as the differences at r = 0 and 0.5 are all within one standard error, with zero falling within the ±2 standard error range at every reserve. The optimal reserve for first priced auction does appear to be the same as in second priced, as the optimal reserve bands are identical in both first and second priced auctions. The reasoning behind our expected revenue being the same is due to the "Revenue Equivalence Theorem", which says that two formats will have the same expected revenue when the following conditions are met:
 >
+> 1. Values are independent and private, from the same distribution, and bidders are risk-neutral. 
+>
+> Each bidder's value is derived from a uniform distribution on (0,1), independent of other bidders. The bidders are also designed to be risk-neutral.
+>
+> 2. The formats give the item to the same bidder in the same situations. 
+>
+> In both formats, the item goes to the same destination, either remaining unsold or to the highest bidder.  The item goes unsold in the same conditions, when every bidders valuation is below the reserve price, regardless of auction type. Because bids increase with value, the highest value is also always the highest bid.
+>
+> 3.  The lowest value that takes part gets zero expected surplus.
+>
+> The lowest value that takes part will always get 0 expected surplus in both designs. These are both when r = v, because they will bid exactly the minimum in first priced auctions, as they have no room to shade down. In second priced auctions the surplus from winning the auction is value - price paid, which at r = v is 0. In both designs if someone has a higher bid than them, their surplus is 0.
