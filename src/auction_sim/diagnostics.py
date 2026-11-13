@@ -103,3 +103,26 @@ def second_price_reserve_breakdown(values: np.ndarray, reserve: float) -> dict[s
             (reserve - second_highest[sold_at_reserve]).sum() / n_auctions
         ),
     }
+
+
+def paired_difference_by_reserve(
+    first: np.ndarray, second: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Mean and standard error of a paired revenue difference at each reserve.
+
+    Both inputs come from ``reserve_sweep`` on the same value draws, so row i
+    of each is the same auctions under reserve i and the difference can be
+    taken auction by auction.
+
+    Args:
+        first: Revenue array of shape (n_reserves, n_auctions).
+        second: Revenue array of the same shape, on the same draws.
+
+    Returns:
+        Two arrays of length n_reserves: the mean of ``first - second`` at
+        each reserve, and its standard error.
+    """
+    difference = first - second
+    mean = difference.mean(axis=1)
+    se = difference.std(axis=1, ddof=1) / np.sqrt(difference.shape[1])
+    return mean, se

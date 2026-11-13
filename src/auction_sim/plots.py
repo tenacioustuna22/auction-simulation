@@ -4,6 +4,8 @@ Each function takes simulation results and returns a matplotlib Figure. The
 analysis document decides whether to show it, save it, or both.
 """
 
+from collections.abc import Callable
+
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
@@ -232,6 +234,119 @@ def plot_revenue_vs_reserve(
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
     np.atleast_1d(axes)[0].set_ylabel("Mean revenue")
+    np.atleast_1d(axes)[0].legend(frameon=False, fontsize=8, loc="lower left")
+    fig.tight_layout()
+    return fig
+
+
+def plot_bids_with_reserve(
+    reserve: float,
+    bidder_counts: tuple[int, ...],
+    strategy_with_reserve: Callable[[np.ndarray, float], np.ndarray],
+    strategy_without_reserve: Callable[[np.ndarray], np.ndarray],
+    color: str = FIRST_PRICE_COLOR,
+) -> Figure:
+    """Bid against value with and without a reserve, one panel per number of bidders.
+
+    Bids are computed on a fine grid of values from 0 to 1. A faint diagonal
+    marks bidding one's full value, and a dashed vertical line marks the reserve.
+
+    Args:
+        reserve: The reserve price.
+        bidder_counts: Numbers of bidders, one panel each.
+        strategy_with_reserve: Strategy with signature ``(values, reserve) -> bids``.
+        strategy_without_reserve: Strategy with signature ``(values) -> bids``.
+        color: Line color for bids with the reserve.
+
+    Returns:
+        The figure.
+    """
+    value_grid = np.linspace(0, 1, 1001)
+    fig, axes = plt.subplots(
+        1, len(bidder_counts), figsize=(4 * len(bidder_counts), 3.6), sharey=True
+    )
+    for ax, n_bidders in zip(np.atleast_1d(axes), bidder_counts):
+        # Each grid value is one bidder; the other columns are copies so the
+        # strategy sees the right number of bidders.
+        values = np.repeat(value_grid[:, None], n_bidders, axis=1)
+        with_reserve = strategy_with_reserve(values, reserve)[:, 0]
+        without_reserve = strategy_without_reserve(values)[:, 0]
+        participates = value_grid >= reserve
+        ax.plot(value_grid, value_grid, color=GRID_COLOR, linewidth=1.5, label="Bid = value")
+        ax.axvline(
+            reserve, color=THEORY_COLOR, linestyle="--", linewidth=1.2, label="Reserve"
+        )
+        ax.plot(
+            value_grid,
+            without_reserve,
+            color=THEORY_COLOR,
+            linestyle=":",
+            linewidth=1.5,
+            label="No reserve",
+        )
+        ax.plot(
+            value_grid[participates],
+            with_reserve[participates],
+            color=color,
+            linewidth=2,
+            label=f"With reserve {reserve:g}",
+        )
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_title(f"n = {n_bidders}")
+        ax.set_xlabel("Value")
+        ax.grid(color=GRID_COLOR, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    np.atleast_1d(axes)[0].set_ylabel("Bid")
+    np.atleast_1d(axes)[0].legend(frameon=False, fontsize=8, loc="upper left")
+    fig.tight_layout()
+    return fig
+
+
+def plot_format_difference_vs_reserve(
+    reserves: np.ndarray,
+    mean_difference: dict[int, np.ndarray],
+    difference_se: dict[int, np.ndarray],
+) -> Figure:
+    """First-price minus second-price mean revenue against the reserve.
+
+    One panel per number of bidders, each with its own vertical scale. The
+    shaded band is plus or minus 2 standard errors of the paired difference.
+
+    Args:
+        reserves: The reserve prices tried.
+        mean_difference: Mean paired difference at each reserve, keyed by n.
+        difference_se: Standard error of that difference at each reserve.
+
+    Returns:
+        The figure.
+    """
+    bidder_counts = list(mean_difference)
+    fig, axes = plt.subplots(
+        1, len(bidder_counts), figsize=(4 * len(bidder_counts), 3.6), sharex=True
+    )
+    for ax, n_bidders in zip(np.atleast_1d(axes), bidder_counts):
+        mean = mean_difference[n_bidders]
+        se = difference_se[n_bidders]
+        ax.axhline(0, color=THEORY_COLOR, linewidth=1)
+        ax.fill_between(
+            reserves,
+            mean - 2 * se,
+            mean + 2 * se,
+            color=FIRST_PRICE_COLOR,
+            alpha=0.2,
+            linewidth=0,
+            label="± 2 standard errors",
+        )
+        ax.plot(reserves, mean, color=FIRST_PRICE_COLOR, linewidth=2, label="Mean difference")
+        ax.set_xlim(0, 1)
+        ax.set_title(f"n = {n_bidders}")
+        ax.set_xlabel("Reserve price")
+        ax.grid(color=GRID_COLOR, linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    np.atleast_1d(axes)[0].set_ylabel("First-price minus second-price revenue")
     np.atleast_1d(axes)[0].legend(frameon=False, fontsize=8, loc="lower left")
     fig.tight_layout()
     return fig

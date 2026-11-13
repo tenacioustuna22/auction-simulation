@@ -4,6 +4,7 @@ import numpy as np
 
 from auction_sim.strategies import (
     first_price_equilibrium_bid,
+    first_price_equilibrium_bid_with_reserve,
     truthful_bid,
     truthful_bid_with_reserve,
 )
@@ -54,3 +55,38 @@ def test_truthful_bid_with_reserve_ignores_reserve() -> None:
     np.testing.assert_array_equal(bids, values)
     bids[0, 0] = 999.0
     assert values[0, 0] == 0.8
+
+
+def test_first_price_reserve_bid_hand_worked_example() -> None:
+    """n = 2, r = 0.5, v = 0.8: 0.4 + 0.25 / 1.6 = 0.55625; v = 0.3 stays out."""
+    values = np.array([[0.8, 0.3]])
+    np.testing.assert_allclose(
+        first_price_equilibrium_bid_with_reserve(values, 0.5), [[0.55625, 0.0]]
+    )
+
+
+def test_first_price_reserve_bid_at_reserve_equals_reserve() -> None:
+    """A bidder whose value equals the reserve bids exactly the reserve."""
+    values = np.array([[0.4, 0.1, 0.2]])
+    np.testing.assert_allclose(
+        first_price_equilibrium_bid_with_reserve(values, 0.4)[0, 0], 0.4
+    )
+
+
+def test_first_price_reserve_bid_with_zero_reserve_matches_no_reserve() -> None:
+    """A reserve of 0 gives the no-reserve equilibrium bid, including at v = 0."""
+    values = np.array([[0.5, 0.25, 1.0, 0.75, 0.0]])
+    np.testing.assert_allclose(
+        first_price_equilibrium_bid_with_reserve(values, 0.0),
+        first_price_equilibrium_bid(values),
+    )
+
+
+def test_first_price_reserve_bid_between_reserve_and_value() -> None:
+    """Participants bid at least the reserve and at most their value."""
+    values = np.random.default_rng(5).uniform(size=(2_000, 5))
+    bids = first_price_equilibrium_bid_with_reserve(values, 0.3)
+    in_auction = values >= 0.3
+    assert np.all(bids[in_auction] >= 0.3 - 1e-12)
+    assert np.all(bids[in_auction] <= values[in_auction] + 1e-12)
+    assert np.all(bids[~in_auction] == 0.0)

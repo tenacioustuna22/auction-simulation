@@ -4,6 +4,7 @@ import numpy as np
 
 from auction_sim.diagnostics import (
     best_reserve_band,
+    paired_difference_by_reserve,
     second_price_reserve_breakdown,
     standard_error,
     z_score,
@@ -78,3 +79,12 @@ def test_reserve_breakdown_adds_up_to_total_change() -> None:
         breakdown["change_from_unsold"] + breakdown["change_from_sold_at_reserve"],
         total_change,
     )
+
+
+def test_paired_difference_by_reserve_hand_worked_example() -> None:
+    """Row-by-row differences [1, 3] and [0, 0]: means 2 and 0, SEs 1 and 0."""
+    first = np.array([[2.0, 4.0], [1.0, 1.0]])
+    second = np.array([[1.0, 1.0], [1.0, 1.0]])
+    mean, se = paired_difference_by_reserve(first, second)
+    np.testing.assert_allclose(mean, [2.0, 0.0])
+    np.testing.assert_allclose(se, [1.0, 0.0])

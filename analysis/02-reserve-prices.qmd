@@ -118,13 +118,26 @@ import numpy as np
 
 from auction_sim.diagnostics import (
     best_reserve_band,
+    paired_difference_by_reserve,
     second_price_reserve_breakdown,
     standard_error,
 )
-from auction_sim.formats import second_price_revenue_with_reserve
-from auction_sim.plots import plot_revenue_vs_reserve
+from auction_sim.formats import (
+    first_price_revenue_with_reserve,
+    second_price_revenue_with_reserve,
+)
+from auction_sim.plots import (
+    FIRST_PRICE_COLOR,
+    plot_bids_with_reserve,
+    plot_format_difference_vs_reserve,
+    plot_revenue_vs_reserve,
+)
 from auction_sim.simulate import reserve_sweep
-from auction_sim.strategies import truthful_bid_with_reserve
+from auction_sim.strategies import (
+    first_price_equilibrium_bid,
+    first_price_equilibrium_bid_with_reserve,
+    truthful_bid_with_reserve,
+)
 from auction_sim.values import uniform_values
 
 SEED = 2027  # each experiment uses its own seed; see the seed note above
@@ -223,6 +236,149 @@ for n_bidders, result in second_price.items():
         f"| {net:+.4f} |"
     )
 print("\n".join(rows))
+```
+
+### Part B: first-price with a reserve
+
+Part B reuses Part A's value draws, so at every reserve the first-price and second-price auctions are run on identical bidders and can be compared auction by auction. Bidders use the symmetric equilibrium strategy for a first-price auction with an announced reserve. A bidder whose value is below the reserve stays out; that is built into the strategy, not something the simulation discovers.
+
+```{python}
+#| label: run-first-price-sweep
+first_price = {}
+for n_bidders in BIDDER_COUNTS:
+    values = second_price[n_bidders]["values"]  # same draws as Part A
+    revenue = reserve_sweep(
+        values,
+        RESERVES,
+        first_price_equilibrium_bid_with_reserve,
+        first_price_revenue_with_reserve,
+    )
+    second_price_revenue = reserve_sweep(
+        values, RESERVES, truthful_bid_with_reserve, second_price_revenue_with_reserve
+    )
+    best_index = int(np.argmax(revenue.mean(axis=1)))
+    difference_mean, difference_se = paired_difference_by_reserve(
+        revenue, second_price_revenue
+    )
+    first_price[n_bidders] = {
+        "mean_revenue": revenue.mean(axis=1),
+        "band": best_reserve_band(revenue, RESERVES),
+        "no_reserve": revenue[0],
+        "at_predicted": revenue[PREDICTED_INDEX],
+        "at_best": revenue[best_index],
+        "difference_mean": difference_mean,
+        "difference_se": difference_se,
+    }
+```
+
+#### Bidding with a reserve
+
+Bids at r = 0.5 compared with bids under no reserve. Bids are a fixed function of a bidder's value, so this part has no sampling error. The table gives the increase in the bid caused by the reserve at selected values.
+
+```{python}
+#| label: plot-bids-with-reserve
+fig = plot_bids_with_reserve(
+    PREDICTED_RESERVE,
+    BIDDER_COUNTS,
+    first_price_equilibrium_bid_with_reserve,
+    first_price_equilibrium_bid,
+)
+fig.savefig("../output/bids-with-reserve.png", dpi=150, bbox_inches="tight")
+```
+
+```{python}
+#| label: bid-increase-table
+#| output: asis
+SHOWN_VALUES = (0.5, 0.6, 0.75, 0.9, 1.0)
+rows = [
+    "| n | " + " | ".join(f"v = {v:g}" for v in SHOWN_VALUES) + " |",
+    "|---|" + "---|" * len(SHOWN_VALUES),
+]
+for n_bidders in BIDDER_COUNTS:
+    grid = np.repeat(np.array(SHOWN_VALUES)[:, None], n_bidders, axis=1)
+    increase = (
+        first_price_equilibrium_bid_with_reserve(grid, PREDICTED_RESERVE)
+        - first_price_equilibrium_bid(grid)
+    )[:, 0]
+    rows.append(f"| {n_bidders} | " + " | ".join(f"{x:+.4f}" for x in increase) + " |")
+print("\n".join(rows))
+```
+
+#### Revenue and the optimal reserve
+
+Same layout as the Part A table, for first-price.
+
+```{python}
+#| label: first-price-summary-table
+#| output: asis
+rows = [
+    "| n | No reserve | Revenue at r = 0.5 | Gain at r = 0.5 | Best reserve "
+    "| Tied with best | Gain at best reserve |",
+    "|---|---|---|---|---|---|---|",
+]
+for n_bidders, result in first_price.items():
+    gain_predicted = result["at_predicted"] - result["no_reserve"]
+    gain_best = result["at_best"] - result["no_reserve"]
+    best, low, high = result["band"]
+    rows.append(
+        f"| {n_bidders} "
+        f"| {result['no_reserve'].mean():.4f} "
+        f"| {result['at_predicted'].mean():.4f} "
+        f"| {gain_predicted.mean():+.5f} ± {standard_error(gain_predicted):.5f} "
+        f"| {best:.2f} "
+        f"| {low:.2f} to {high:.2f} "
+        f"| {gain_best.mean():+.5f} ± {standard_error(gain_best):.5f} |"
+    )
+print("\n".join(rows))
+```
+
+```{python}
+#| label: plot-first-price-revenue-vs-reserve
+fig = plot_revenue_vs_reserve(
+    RESERVES,
+    {n: result["mean_revenue"] for n, result in first_price.items()},
+    {n: result["band"] for n, result in first_price.items()},
+    predicted_reserve=PREDICTED_RESERVE,
+    color=FIRST_PRICE_COLOR,
+)
+fig.savefig("../output/first-price-revenue-vs-reserve.png", dpi=150, bbox_inches="tight")
+```
+
+#### First-price vs. second-price at the same reserve
+
+First-price minus second-price revenue, auction by auction on the same draws. The ± is one standard error of that paired difference, and z is the difference divided by its standard error.
+
+```{python}
+#| label: format-comparison-table
+#| output: asis
+rows = [
+    "| n | Reserve | First-price | Second-price | Difference | z |",
+    "|---|---|---|---|---|---|",
+]
+for n_bidders in BIDDER_COUNTS:
+    fp, sp = first_price[n_bidders], second_price[n_bidders]
+    for index in (0, PREDICTED_INDEX):
+        mean = fp["difference_mean"][index]
+        se = fp["difference_se"][index]
+        rows.append(
+            f"| {n_bidders} | {RESERVES[index]:.2f} "
+            f"| {fp['mean_revenue'][index]:.4f} "
+            f"| {sp['mean_revenue'][index]:.4f} "
+            f"| {mean:+.5f} ± {se:.5f} | {mean / se:+.2f} |"
+        )
+print("\n".join(rows))
+```
+
+The same difference at every reserve from 0 to 1, with a band of ± 2 standard errors. With 101 reserves, a few points outside ± 2 standard errors are expected by chance even if the true difference is zero everywhere; neighboring reserves are also strongly correlated, since they share the same auctions.
+
+```{python}
+#| label: plot-format-difference-vs-reserve
+fig = plot_format_difference_vs_reserve(
+    RESERVES,
+    {n: result["difference_mean"] for n, result in first_price.items()},
+    {n: result["difference_se"] for n, result in first_price.items()},
+)
+fig.savefig("../output/format-difference-vs-reserve.png", dpi=150, bbox_inches="tight")
 ```
 
 ## Predictions vs. results
