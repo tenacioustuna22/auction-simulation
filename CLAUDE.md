@@ -50,5 +50,5 @@ I learn by committing to predictions before seeing results. Do NOT state theoret
 - [x] Reports render into `docs/` (self-contained HTML, landing page `index.qmd`) via `quarto render`; committed
 - [ ] Publish: when Matthew decides, make the repo public and enable GitHub Pages from `main` /docs (repo is private until then)
 - [x] Experiment 2: predictions recorded; Part A (second-price) and Part B (first-price) code, tests (37 passing), plots, and render; "Predictions vs. results" written
-- [ ] Experiment 2: README findings
+- [x] Experiment 2: README findings
 - [ ] Experiment 3: risk aversion (start with predictions)
