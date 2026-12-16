@@ -2,15 +2,17 @@
 
 Monte Carlo simulations of auction formats, built to test auction-theory predictions against simulated data. Each experiment starts with written predictions, then compares them with simulation results.
 
+The simulations now build toward an empirical question: **when eBay Australia moved every auction from a fixed end time to extended bidding on August 17, 2026, did auction prices change?** The simulations supply the theoretical prediction, and eBay sales data for trading cards will test it.
+
 ## Experiments
 
 | # | Topic | Status |
 |---|-------|--------|
 | 1 | Revenue equivalence: first-price vs. second-price, independent Uniform(0,1) private values | Complete |
 | 2 | Reserve prices: optimal reserve vs. no reserve, second-price and first-price | Complete |
-| 3 | Risk aversion: constant relative risk aversion (CRRA) bidders | Planned |
-| 4 | Common values and the winner's curse | Planned |
-| 5 | Position auctions for search ads (generalized second-price) | Planned |
+| 3 | Common values and the winner's curse | Planned |
+| 4 | Ending rules: hard close vs. soft close (sniping) | Planned |
+| — | Empirical study: eBay Australia's switch to extended bidding | Data collection |
 
 ## Experiment 1: Revenue equivalence
 
@@ -52,6 +54,7 @@ Monte Carlo simulations of auction formats, built to test auction-theory predict
 
 ```
 src/auction_sim/   simulation functions (installed as a package)
+src/ebay_study/    empirical study code
 analysis/          Quarto write-ups, one per experiment
 notes/             plain-English explanations of the code
 output/            figures

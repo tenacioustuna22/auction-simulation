@@ -12,8 +12,9 @@ Monte Carlo simulations of auction formats, built to test auction-theory predict
 
 1. [**Revenue equivalence**](analysis/01-revenue-equivalence.html): first-price vs. second-price sealed-bid auctions with independent Uniform(0,1) private values.
 2. [**Reserve prices**](analysis/02-reserve-prices.html): the revenue-maximizing reserve in second-price and first-price auctions.
-3. Risk aversion *(planned)*
-4. Common values and the winner's curse *(planned)*
-5. Position auctions for search ads *(planned)*
+3. Common values and the winner's curse *(planned)*
+4. Ending rules: hard close vs. soft close *(planned)*
+
+These experiments build toward an empirical study of eBay Australia's August 2026 switch to extended bidding.
 
 Code, tests, and notes: [GitHub repository](https://github.com/tenacioustuna22/auction-simulation).

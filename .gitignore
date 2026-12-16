@@ -27,3 +27,6 @@ Thumbs.db
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Data (raw downloads and pasted eBay results are never committed)
+data/
