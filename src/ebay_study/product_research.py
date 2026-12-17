@@ -30,6 +30,7 @@ from pathlib import Path
 REMOVED_MARKER = "This listing has been removed for a policy violation."
 VALUES_PER_ROW = 8
 NO_BIDS = {"–", "-", "—"}
+EBAY_SHIPPING = "eBay shipping"
 
 _MONEY = re.compile(r"^\$([\d,]+\.\d{2})$")
 _FREE_SHIPPING = re.compile(r"^(\d+)% Free shipping$")
@@ -50,7 +51,8 @@ class SoldListing:
     price: float
     listing_format: str
     shipping: float
-    free_shipping_pct: int
+    free_shipping_pct: int | None
+    ebay_shipping: bool
     total_sold: int
     item_sales: float
     bids: int | None
@@ -65,8 +67,14 @@ def parse_money(text: str) -> float:
     return float(match.group(1).replace(",", ""))
 
 
-def parse_free_shipping_pct(text: str) -> int:
-    """Convert a value such as ``100% Free shipping`` to the integer 100."""
+def parse_free_shipping_pct(text: str) -> int | None:
+    """Convert a value such as ``100% Free shipping`` to the integer 100.
+
+    Some rows show ``eBay shipping`` (eBay's own shipping program) instead of
+    a free-shipping share; those return None.
+    """
+    if text == EBAY_SHIPPING:
+        return None
     match = _FREE_SHIPPING.match(text)
     if match is None:
         raise ValueError(f"Expected 'N% Free shipping', got {text!r}")
@@ -136,6 +144,7 @@ def parse_product_research(text: str) -> list[SoldListing]:
                     listing_format=values[1],
                     shipping=parse_money(values[2]),
                     free_shipping_pct=parse_free_shipping_pct(values[3]),
+                    ebay_shipping=values[3] == EBAY_SHIPPING,
                     total_sold=int(values[4]),
                     item_sales=parse_money(values[5]),
                     bids=parse_bids(values[6]),

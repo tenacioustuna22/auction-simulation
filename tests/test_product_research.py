@@ -135,3 +135,11 @@ def test_check_rows_flags_auction_with_several_sales(rows):
     multi = rows[1].__class__(**{**rows[1].__dict__, "total_sold": 2})
     problems = check_rows([multi], date(2025, 1, 1), date(2025, 12, 31))
     assert any("total sold 2" in p for p in problems)
+
+
+def test_ebay_shipping_label():
+    text = SAMPLE.replace("$92.48\nAuction\n$0.00\n100% Free shipping", "$92.48\nAuction\n$0.00\neBay shipping", 1)
+    r = parse_product_research(text)[1]
+    assert r.ebay_shipping is True
+    assert r.free_shipping_pct is None
+    assert r.shipping == 0.0
