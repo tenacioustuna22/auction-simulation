@@ -10,9 +10,9 @@ format:
 jupyter: python3
 ---
 
-[*I did not use AI to make any of my predictions; they are entirely my own intuition.*]{.small .text-muted}
-
 ## Predictions
+
+[*I did not use AI to make any of my predictions; they are entirely my own intuition.*]{.small .text-muted}
 
 *Written before any simulation code exists, for both parts.*
 

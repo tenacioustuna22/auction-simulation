@@ -8,7 +8,7 @@ format:
 
 Monte Carlo simulations of auction formats, built to test auction-theory predictions against simulated data. Each experiment starts with predictions written and committed before any code is run, then compares them with the results.
 
-**I did not use AI to make any of my predictions; they are entirely my own intuition.** Code written with [Claude Code](https://claude.com/claude-code). The predictions and the interpretation of results are my own.
+**I did not use AI to make any of my predictions; they are entirely my own intuition. Code written with Claude Code. The predictions and the interpretation of results are my own.**
 
 ## Experiments
 
