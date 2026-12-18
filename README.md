@@ -2,6 +2,8 @@
 
 When eBay Australia switched every auction from a fixed end time to extended bidding on August 17, 2026, did prices change? This project builds the theoretical prediction with Monte Carlo simulations of auction formats, then tests it against real eBay sales of trading cards. Each experiment begins with predictions I wrote before any code was run.
 
+Code written with [Claude Code](https://claude.com/claude-code). The predictions and the interpretation of results are my own.
+
 ### [Read the reports →](https://tenacioustuna22.github.io/auction-simulation/)
 
 | # | Experiment | Question | Status |
