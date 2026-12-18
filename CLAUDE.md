@@ -58,7 +58,7 @@ Dropped: risk aversion (doesn't bear on ending rules) and position auctions for 
 - [x] Experiment 1: rendered; robustness check (10 seeds) added; auction-by-auction comparison added
 - [x] Experiment 1: "Predictions vs. results" written; README updated with findings
 - [x] Reports render into `docs/` (self-contained HTML, landing page `index.qmd`) via `quarto render`; committed
-- [ ] Publish: when Matthew decides, make the repo public and enable GitHub Pages from `main` /docs (repo is private until then)
+- [x] Published: repo is public; GitHub Pages serves `main` /docs at https://tenacioustuna22.github.io/auction-simulation/ and the README links to the rendered reports
 - [x] Experiment 2: predictions recorded; Part A (second-price) and Part B (first-price) code, tests (37 passing), plots, and render; "Predictions vs. results" written
 - [x] Experiment 2: README findings
 - [x] Project redirected to the eBay extended-bidding study (December 2026); experiments renumbered

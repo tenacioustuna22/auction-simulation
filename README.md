@@ -1,6 +1,6 @@
 # Auction Simulation Lab
 
-Monte Carlo simulations of auction formats, built to test auction-theory predictions against simulated data. Each experiment starts with written predictions, then compares them with simulation results.
+Monte Carlo simulations of auction formats, built to test auction-theory predictions against simulated data. Each experiment starts with written predictions, then compares them with simulation results. The rendered reports are at [tenacioustuna22.github.io/auction-simulation](https://tenacioustuna22.github.io/auction-simulation/).
 
 The simulations now build toward an empirical question: **when eBay Australia moved every auction from a fixed end time to extended bidding on August 17, 2026, did auction prices change?** The simulations supply the theoretical prediction, and eBay sales data for trading cards will test it.
 
@@ -16,7 +16,7 @@ The simulations now build toward an empirical question: **when eBay Australia mo
 
 ## Experiment 1: Revenue equivalence
 
-**Setup.** n bidders (2, 5, 10) with independent Uniform(0,1) private values. First-price bidders use the equilibrium bid ((n − 1)/n)·v; second-price bidders bid their value. 100,000 auctions per n, with both formats run on the **same** value draws so they can be compared auction by auction. Predictions were written and committed before any simulation code existed. The full write-up, including predictions vs. results, is in [analysis/01-revenue-equivalence.qmd](analysis/01-revenue-equivalence.qmd).
+**Setup.** n bidders (2, 5, 10) with independent Uniform(0,1) private values. First-price bidders use the equilibrium bid ((n − 1)/n)·v; second-price bidders bid their value. 100,000 auctions per n, with both formats run on the **same** value draws so they can be compared auction by auction. Predictions were written and committed before any simulation code existed. Read the [full report](https://tenacioustuna22.github.io/auction-simulation/analysis/01-revenue-equivalence.html), including predictions vs. results ([Quarto source](analysis/01-revenue-equivalence.qmd)).
 
 **Findings.**
 
@@ -31,7 +31,7 @@ The simulations now build toward an empirical question: **when eBay Australia mo
 
 ## Experiment 2: Reserve prices
 
-**Setup.** Same bidders as Experiment 1: n = 2, 5, 10 with independent Uniform(0,1) private values. The seller announces a reserve price r before bidding. A bid below r cannot win, and if no bid reaches r the item goes unsold and the seller gets 0. The reserve is swept from 0 to 1 in steps of 0.01, with 100,000 auctions per n. The same value draws are used at every reserve and in both formats, so every comparison is auction by auction. Part A uses second-price auctions: bidders bid their value, and the winner pays the larger of r and the second-highest bid. Part B uses first-price auctions, with bidders following the equilibrium strategy for a known reserve. Predictions were written and committed before any simulation code existed. The full write-up is in [analysis/02-reserve-prices.qmd](analysis/02-reserve-prices.qmd).
+**Setup.** Same bidders as Experiment 1: n = 2, 5, 10 with independent Uniform(0,1) private values. The seller announces a reserve price r before bidding. A bid below r cannot win, and if no bid reaches r the item goes unsold and the seller gets 0. The reserve is swept from 0 to 1 in steps of 0.01, with 100,000 auctions per n. The same value draws are used at every reserve and in both formats, so every comparison is auction by auction. Part A uses second-price auctions: bidders bid their value, and the winner pays the larger of r and the second-highest bid. Part B uses first-price auctions, with bidders following the equilibrium strategy for a known reserve. Predictions were written and committed before any simulation code existed. Read the [full report](https://tenacioustuna22.github.io/auction-simulation/analysis/02-reserve-prices.html) ([Quarto source](analysis/02-reserve-prices.qmd)).
 
 **Findings.**
 
@@ -73,6 +73,6 @@ pytest
 quarto render
 ```
 
-`quarto render` runs every analysis and writes the finished reports, as self-contained HTML files, to `docs/`.
+`quarto render` runs every analysis and writes the finished reports, as self-contained HTML files, to `docs/`, which GitHub Pages serves.
 
 All simulations use a fixed seed through `numpy.random.default_rng`, so results are reproducible.

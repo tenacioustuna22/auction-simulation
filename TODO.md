@@ -81,4 +81,4 @@ Working checklist for the eBay extended-bidding study and the remaining simulati
 
 - [ ] Verify that Bapna, Gu & Gupta (2026) exists (check the DOI). Use its 7% as context only: it measures sniping under a hard close, not the rule change.
 - [ ] Verify the eBay Australia timeline against the sources listed in the brief.
-- [ ] Decide when to make the repo public and turn on GitHub Pages.
+- [x] Repo public; GitHub Pages on (main /docs, December 17, 2026). Re-render and push `docs/` after each new report.
