@@ -3,6 +3,11 @@ numpy==2.5.3
 scipy==1.18.1
 matplotlib==3.11.2
 
+# Empirical study (src/ebay_study): tables, Parquet files, TCGCSV's 7-Zip archives
+pandas==3.1.2
+pyarrow==26.0.1
+py7zr==1.1.4
+
 # Testing
 pytest==9.1.1
 

@@ -49,7 +49,7 @@ Dropped: risk aversion (doesn't bear on ending rules) and position auctions for 
 - **Outcome data:** eBay Product Research, reached through Matthew's free US seller account with the site set to ebay.com.au and the format set to Auction. It has no export, so tables are copied from the browser into `data/raw/ebay/` and read by `src/ebay_study/product_research.py`. Prices are shown in US dollars at about the sale-date market rate, so they are compared directly with TCGplayer's US dollar prices.
 - **Benchmark:** TCGplayer market price per card, from the TCGCSV daily archive.
 - **Main model:** a triple difference on ln(eBay price / market price), with card fixed effects and standard errors clustered by card: 2026 vs. 2025, before vs. after August 17. A 2026-only before/after comparison is reported alongside it.
-- **First gate:** the feasibility check. Are there several hundred Australian auction sales in each of the four periods, summed across cards? No further building until it passes.
+- **First gate:** the feasibility check. Data are collected and joined; the smallest detectable effect is about 5.3% (before clustering). The decision (and whether to wait for February 2027 data) is on hold until Experiments 3 and 4 are done. **Never run the before/after (treatment) estimate before Matthew has made that decision and written his predictions.**
 
 ## Status
 - [x] Experiment 1: project setup
@@ -63,6 +63,7 @@ Dropped: risk aversion (doesn't bear on ending rules) and position auctions for 
 - [x] Experiment 2: README findings
 - [x] Project redirected to the eBay extended-bidding study (December 2026); experiments renumbered
 - [x] Product Research access confirmed (free US account, ebay.com.au); currency conversion checked against Reserve Bank of Australia rates; parser for pasted results written (tests: 47 passing)
-- [ ] Feasibility check: auction counts per period across candidate cards (in progress)
+- [x] Feasibility data: 18 Pokémon cards pasted and cleaned (title flags, 2× outlier rule against market price); TCGplayer daily prices downloaded from TCGCSV and joined to every sale (`python -m ebay_study.tcgplayer_prices`, then `python -m ebay_study.panel`); tests: 88 passing
+- [ ] Feasibility decision: on hold until Experiments 3 and 4 are done. No before/after estimate until then.
 - [ ] Experiment 3: common values (decisions pending, then predictions)
-- [ ] TCGplayer price-download script (after feasibility)
+- [ ] Experiment 4: ending rules

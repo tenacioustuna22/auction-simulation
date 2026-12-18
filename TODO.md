@@ -4,10 +4,9 @@ Working checklist for the eBay extended-bidding study and the remaining simulati
 
 ## Now
 
-- [ ] **Feasibility counts (Matthew pastes, Claude counts).** Status on December 17, 2026: 6 Pokémon cards give 304 / 152 / 182 / 113 auction sales (2025 before / 2025 after / 2026 before / 2026 after). Magic is too thin (1–10 per period per card) and has been dropped. Next (December 18): Matthew pastes about 10 more Pokémon cards. Claude reports counts per period, raw and after removing obvious non-product rows (fakes, lots, damaged cards), and an updated detectable effect. Full cleaning rules come after feasibility passes. For each candidate card, paste the Product Research auction table for each of the four periods into `data/raw/ebay/`, one file per card per period. The parser does the counting. Keep adding cards until the total reaches several hundred auction sales in each period.
 - [ ] **Experiment 3 decisions (Matthew).** (a) Compare naive bidders with one or both of the smarter bidding rules (recommended: all three). (b) Uniform value and noise as the main run, Normal/Normal as a robustness check?
-- [ ] **Housekeeping (Claude).** Update CLAUDE.md, the README, and `index.qmd` to the new plan.
-- [ ] **TCGplayer price-download script (Claude).** Build it and test it on 2–3 dates. Hold off on the full download until feasibility passes.
+- [ ] **Experiment 4** after Experiment 3.
+- [ ] **On hold until Experiments 3 and 4 are done (decided December 17, 2026): the feasibility decision.** No before/after estimate is run until it's made. Data so far: 18 cards; after the title flags and the 2× rule, 585 / 298 / 332 / 228 sales (2025 before / 2025 after / 2026 before / 2026 after), all with a same-day TCGplayer market price. Residual SD of ln(eBay price / market price) is 0.170, giving a smallest detectable effect of 5.3% (95% CI ±3.7%) before allowing for clustering by card. Waiting to about February 2027 and running both after periods to January 31 would give about 585 / 382 / 332 / 292 sales and 4.9%. Matthew then decides: (a) the smallest effect worth detecting, written down before any estimate; (b) whether to wait for the February data.
 
 ## Decided
 
@@ -18,6 +17,10 @@ Working checklist for the eBay extended-bidding study and the remaining simulati
 - No currency conversion. Product Research shows ebay.com.au prices in US dollars, converted at about the sale-date market rate. It updates daily and stays within about 0.5% of the Reserve Bank of Australia (RBA) rate, tested December 10–11, 2026. Its prices are compared directly with TCGplayer's US dollar prices. RBA rates (`data/raw/rba/`) are used only for checks.
 - Pokémon only. Magic is dropped because it has too few Australian auctions.
 - Graded cards are kept and counted separately from ungraded ones.
+- Mew ex 205/165 is dropped (December 17, 2026). The gold metal Mew ex from the 151 Ultra-Premium Collection shares the number and price range, and sellers often list it under eBay's catalog title for the paper card, so the two can't be separated. Its raw file stays in `data/raw/ebay/` but is left out of the analysis. Before adding a card, check that no metal, promo, or Japanese version shares its number.
+- Magikarp 203/193 is dropped (December 17, 2026). The 30th Celebration Classic Collection (released about September 16, 2026) reprinted it under the same number, and its price fell from about $250 to about $100 within the 2026 after period. None of the other cards in the sample is among the 30 reprints.
+- Outlier rule (December 17, 2026): after the title flags, drop sales more than 2× above or below their card × grade's typical ratio to the TCGplayer market price (23 sales). Robustness checks: 3× and 1.5×. The number of bids isn't used as a control, because the ending rule could change it.
+- Card selection rule: a famous Pokémon that is one of the top chase cards of its set, released before February 1, 2025, with no other version sharing its number.
 - Four periods, matched across years: "before" is February 1 – August 16 and "after" is August 17 – December 16, in both 2025 and 2026. Collect each card over February 1, 2025 – December 16, 2026 in one search.
 - `data/` is git-ignored. Raw eBay data is never committed.
 - eBay data comes from Product Research through the free US account, with the site filter set to ebay.com.au. Results are collected by copy-paste and read by `src/ebay_study/product_research.py`.
@@ -36,7 +39,7 @@ Working checklist for the eBay extended-bidding study and the remaining simulati
 - [ ] Removed listings (title replaced by the item number): drop, or keep because the search was for one card?
 - [ ] Graded cards: read the grading company and grade from the title. Decide whether to pool them with ungraded sales (using a card × grade fixed effect) or analyze ungraded only.
 - [ ] Drop listings that aren't the product before any outlier rule: fakes and novelty cards (e.g., "HP1500 GOLD FOIL" at $3.51), lots containing several cards (these also appear in more than one card's search), and damaged cards ("HEAVILY PLAYED").
-- [ ] Outlier rule for prices far below market (for example, a $19.74 "Charizard" sale with 1 bid).
+- [ ] Outlier rule for prices far below market (for example, a $19.74 "Charizard" sale with 1 bid). Decide after the benchmark is built. Measure each sale against the TCGplayer price on its sale date, not against a card × grade × quarter median. The quarter median flagged ordinary sales when a card's price moved within the quarter: Blastoise ex sold for about $92–107 in February 2026 and $166–327 in March. Options to compare: a symmetric cutoff (2× / 3×), or robust regression with no hard cutoff. Choose before estimating the treatment effect, and check that removals don't cluster after August 17.
 - [ ] eBay's condition field is unreliable. Optional robustness check: restrict to titles containing "NM" or "Near Mint".
 - [ ] No seller ID: repeated sellers (seen as identical titles) can't be clustered. Decide how to handle this.
 - [ ] Rows labeled "eBay shipping" show $0.00 shipping, which may not mean the buyer paid nothing. Check what the buyer actually paid before treating them as free.
@@ -44,10 +47,12 @@ Working checklist for the eBay extended-bidding study and the remaining simulati
 
 ## Later: benchmark (TCGplayer via TCGCSV)
 
-- [ ] Daily or weekly prices? Decide after the card list exists.
-- [ ] Which benchmark date to match to each sale (proposed: the most recent price date on or before the sale).
-- [ ] Unpacking the archives: try the `py7zr` Python package first; ask before installing 7-Zip.
-- [ ] Measure one archive's size and estimate total disk use before the full download.
+- [x] Test (December 17, 2026): each daily archive is 3.2–4.3 MB, downloads in about 1 second, and `py7zr` (installed in the venv) unpacks our 11 sets in about 1.4 seconds. All 18 cards matched exactly one TCGplayer product (the "Holofoil" price row). Product IDs are in the test script.
+- [x] Full daily download done: 684 days (February 1, 2025 – December 16, 2026), no missing days, 18 cards × 684 prices in `data/interim/tcgplayer_prices.parquet`. TCGCSV rate-limits fast requests (HTTP 429); the script waits 3 seconds between days and retries after a wait.
+- [x] Benchmark date: the most recent price on or before the sale date, at most 7 days old (every sale has a same-day price).
+- [x] `pandas`, `pyarrow` and `py7zr` added to requirements.txt.
+- [ ] Stale market prices: TCGplayer's market price is unchanged from the day before on 52–66% of days for Giratina V, Gengar VMAX, Umbreon VMAX 215 and Rayquaza VMAX (1–2% for the 151 cards). For those cards the benchmark may lag real price moves. Consider a robustness check without them, or a smoothed benchmark.
+- [ ] Ungraded eBay/market ratios range from 0.75 (Umbreon VMAX 215) to 1.33 (Erika's Invitation). Levels differ by card, which card × grade effects absorb. No ratio suggests a wrong TCGplayer match.
 
 ## Later: design and estimation
 
@@ -59,6 +64,7 @@ Working checklist for the eBay extended-bidding study and the remaining simulati
 - [ ] Did Australian auctions have extended bidding before August 17, 2026 (the "limited pilot")? Read eBay Australia's August 3, 2026 announcement.
 - [ ] Possible "donut": exclude about August 3–30 in both years, if there was a pilot or sellers reacted to the announcement.
 - [ ] Other eBay Australia changes near August 17, 2026 (fees, buyer protection).
+- [ ] Market-wide events in the 2026 after period, such as the 30th Celebration release (about September 16, 2026). The TCGplayer benchmark should absorb global price moves; check that it does.
 - [ ] Exchange-rate threat: plot AUD/USD over both windows, and control for it.
 - [ ] Format switching: did auction counts change relative to fixed-price listings after the switch?
 - [ ] Secondary outcomes: number of bids is available. Bid timing probably is not.
